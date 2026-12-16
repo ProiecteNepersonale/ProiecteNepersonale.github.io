@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Pentru Criss ♥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
+
+  <main class="container">
+    <header>
+      <div class="greeting-pill" id="greetingPill">Bună, Criss ♥</div>
+      <h1>Pentru Criss ♥</h1>
+      <p class="subtitle">Fiecare atingere ascunde un mic gând pentru tine</p>
+    </header>
+
+    <section class="timer-section" aria-label="Timpul petrecut împreună">
+      <div class="timer-label">Împreună din 15 iunie 2022</div>
+      <div class="timer-grid">
+        <div class="time-box">
+          <div class="time-value" id="days">0</div>
+          <div class="time-unit">Zile</div>
+        </div>
+        <div class="time-box">
+          <div class="time-value" id="hours">00</div>
+          <div class="time-unit">Ore</div>
+        </div>
+        <div class="time-box">
+          <div class="time-value" id="minutes">00</div>
+          <div class="time-unit">Minute</div>
+        </div>
+        <div class="time-box">
+          <div class="time-value" id="seconds">00</div>
+          <div class="time-unit">Secunde</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bară progres Colecție & Sezon Nou -->
+    <section class="season-bar" id="seasonBar" aria-label="Progres colecție">
+      <div class="season-top">
+        <div class="season-info">
+          <div class="season-title-row">
+            <span class="season-badge" id="seasonBadge">✨ Sezonul 1</span>
+            <span class="trophy-pill hidden" id="trophyPill">🏆 0 completate</span>
+          </div>
+          <span class="season-count" id="seasonCount">0 / 0 surprize descoperite</span>
+        </div>
+        <button type="button" class="btn-journal" id="btnOpenJournal">📖 Jurnal</button>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="new-season-banner" id="newSeasonBanner">
+        <span class="new-season-text">🎉 Ai descoperit 100% din acest sezon!</span>
+        <button type="button" class="btn-new-season" id="btnNewSeason">✨ Sezon nou</button>
+      </div>
+    </section>
+
+    <!-- Card principal surpriză -->
+    <section class="surprise-card is-sealed" id="surpriseCard">
+      <div class="card-header">
+        <span class="category-badge" id="categoryBadge">💌 Surpriză sigilată</span>
+        <span class="round-pill hidden" id="roundPill">Varianta 1 / 3</span>
+      </div>
+      <div class="card-body" id="cardBody"></div>
+      <div class="card-footer hidden" id="cardFooter">
+        <button type="button" class="btn-another" id="btnAnother">
+          <span>↻</span> Mai vreau o surpriză
+        </button>
+        <p class="cooldown-note" id="cooldownNote">Maxim 3 surprize pe minut ♥ Alege una dintre cele 3 variante de mai jos!</p>
+      </div>
+    </section>
+
+    <!-- Cele 3 variante ale rundei din care poate alege doar una -->
+    <section class="choices-section hidden" id="choicesSection" aria-label="Alege o singură variantă">
+      <div class="choices-header">
+        <h2 class="choices-title">Ultimele 3 variante ♥</h2>
+        <p class="choices-subtitle" id="choicesSubtitle">Poți alege una singură dintre cele 3 variante de mai jos</p>
+      </div>
+      <div class="choices-list" id="choicesList"></div>
+    </section>
+
+    <!-- Borcanul interactiv cu bilețele -->
+    <section class="jar-section" id="jarSection" aria-label="Borcanul cu bilețele">
+      <div class="jar-header">
+        <h2 class="jar-title">Borcanul nostru cu bilețele 🫙</h2>
+        <p class="jar-subtitle">Scutură telefonul sau atinge borcanul ca să sară un bilețel</p>
+      </div>
+
+      <div class="jar-stage">
+        <div class="jar-visual" id="jarVisual" role="button" tabindex="0" aria-label="Scutură borcanul">
+          <svg viewBox="0 0 160 200" width="158" height="196" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="glassGrad" x1="20" y1="45" x2="140" y2="190" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fda4af" stop-opacity="0.22" />
+                <stop offset="50%" stop-color="#f43f5e" stop-opacity="0.08" />
+                <stop offset="100%" stop-color="#9f1239" stop-opacity="0.25" />
+              </linearGradient>
+              <linearGradient id="corkGrad" x1="55" y1="8" x2="105" y2="32" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#d97706" />
+                <stop offset="100%" stop-color="#92400e" />
+              </linearGradient>
+            </defs>
+
+            <!-- Dop de plută -->
+            <g class="jar-cork">
+              <path d="M56 12C56 9.79086 57.7909 8 60 8H100C102.209 8 104 9.79086 104 12L100 30H60L56 12Z" fill="url(#corkGrad)" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.2" />
+            </g>
+
+            <!-- Gâtul borcanului -->
+            <rect x="48" y="29" width="64" height="12" rx="6" fill="rgba(253, 164, 175, 0.2)" stroke="#fda4af" stroke-opacity="0.55" stroke-width="1.5" />
+
+            <!-- Corpul borcanului -->
+            <path d="M48 41C32 47 24 62 24 82V166C24 180.359 35.6406 192 50 192H110C124.359 192 136 180.359 136 166V82C136 62 128 47 112 41H48Z" fill="url(#glassGrad)" stroke="#fda4af" stroke-opacity="0.5" stroke-width="2" />
+
+            <!-- Bilețele colorate în interior -->
+            <g id="jarSlipsGroup">
+              <rect class="jar-slip" x="40" y="148" width="34" height="20" rx="5" transform="rotate(-14 40 148)" fill="#fb7185" fill-opacity="0.85" />
+              <rect class="jar-slip" x="82" y="152" width="36" height="20" rx="5" transform="rotate(12 82 152)" fill="#fbbf24" fill-opacity="0.82" />
+              <rect class="jar-slip" x="58" y="132" width="36" height="20" rx="5" transform="rotate(6 58 132)" fill="#fda4af" fill-opacity="0.9" />
+              <rect class="jar-slip" x="36" y="118" width="32" height="19" rx="5" transform="rotate(18 36 118)" fill="#f43f5e" fill-opacity="0.8" />
+              <rect class="jar-slip" x="86" y="120" width="34" height="19" rx="5" transform="rotate(-16 86 120)" fill="#fecdd3" fill-opacity="0.88" />
+              <rect class="jar-slip" x="56" y="102" width="35" height="19" rx="5" transform="rotate(-8 56 102)" fill="#f59e0b" fill-opacity="0.78" />
+              <text class="jar-slip" x="73" y="92" fill="#fff1f2" font-size="14" opacity="0.85">♥</text>
+              <text class="jar-slip" x="46" y="174" fill="#fff1f2" font-size="12" opacity="0.75">♥</text>
+              <text class="jar-slip" x="104" y="172" fill="#fde68a" font-size="12" opacity="0.8">✦</text>
+            </g>
+
+            <!-- Reflexii sticlă -->
+            <path d="M36 74V162" stroke="#ffffff" stroke-opacity="0.28" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M124 84V146" stroke="#fda4af" stroke-opacity="0.18" stroke-width="2" stroke-linecap="round" />
+
+            <!-- Panglică cu inimă la gât -->
+            <path d="M46 37H114" stroke="#f43f5e" stroke-width="4" stroke-linecap="round" />
+            <circle cx="80" cy="39" r="9" fill="#be123c" stroke="#fda4af" stroke-width="1.2" />
+            <text x="80" y="43" text-anchor="middle" fill="#fff1f2" font-size="10">♥</text>
+          </svg>
+        </div>
+
+        <!-- Bilețelul care zboară afară -->
+        <div class="flying-note" id="flyingNote" aria-hidden="true">♥</div>
+
+        <!-- Bilețelul desfășurat -->
+        <div class="unfolded-note hidden" id="unfoldedNote">
+          <span class="note-ribbon">💌 Bilețel din borcan</span>
+          <p class="note-text" id="noteText"></p>
+          <div class="note-actions">
+            <a class="btn-whatsapp" id="noteWaBtn" href="#" target="_blank" rel="noopener noreferrer">
+              💬 Răspunde pe WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="jar-controls">
+        <button type="button" class="btn-shake-jar" id="btnShakeJar">
+          <span>🫙</span> Scutură borcanul
+        </button>
+        <button type="button" class="btn-motion-perm hidden" id="btnMotionPerm">
+          📱 Activează scuturatul telefonului
+        </button>
+      </div>
+    </section>
+
+    <!-- Cerul cu stea căzătoare (Fă o dorință) -->
+    <section class="wish-section" id="wishSection" aria-label="Prinde o stea și pune-ți o dorință">
+      <div class="wish-header">
+        <h2 class="wish-title">Prinde o stea și pune-ți o dorință ✨</h2>
+        <p class="wish-subtitle" id="wishQuotaLabel">Ai 3 stele norocoase disponibile azi</p>
+      </div>
+
+      <div class="night-sky" id="nightSky" role="button" tabindex="0" aria-label="Atinge cerul pentru o stea căzătoare">
+        <span class="sky-moon" aria-hidden="true">🌙</span>
+        <span class="sky-prompt" id="skyPrompt">✨ Atinge cerul ca să chemi o stea căzătoare...</span>
+      </div>
+
+      <div class="wish-panel hidden" id="wishPanel">
+        <div class="wish-chips" id="wishChips"></div>
+        <input
+          type="text"
+          class="wish-input"
+          id="wishInput"
+          maxlength="180"
+          placeholder="Scrie dorința ta secretă aici..."
+        />
+        <button type="button" class="btn-send-wish" id="btnSendWish">
+          <span>🌠</span> Trimite dorința pe WhatsApp
+        </button>
+      </div>
+
+      <div class="last-wish-box hidden" id="lastWishBox"></div>
+    </section>
+
+    <!-- Mini-album foto fix jos -->
+    <section class="album-section" id="albumSection">
+      <div class="album-title">Amintirile noastre ♥</div>
+      <div class="album-grid" id="albumGrid"></div>
+    </section>
+
+    <footer>Făcut special pentru Criss ♥</footer>
+  </main>
+
+  <!-- Modal Lightbox Poze -->
+  <div class="modal-overlay" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-content">
+      <button type="button" class="modal-close" id="lightboxClose" aria-label="Închide">×</button>
+      <div class="heart-frame">
+        <div class="heart-frame-inner">
+          <img class="lightbox-img" id="lightboxImg" src="" alt="Amintire" />
+        </div>
+      </div>
+      <div class="lightbox-meta empty" id="lightboxMeta">
+        <span class="photo-date-pill" id="lightboxDate"></span>
+        <p class="photo-desc-text" id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Jurnal de Colecție -->
+  <div class="modal-overlay" id="journalModal" role="dialog" aria-modal="true">
+    <div class="journal-box">
+      <button type="button" class="modal-close" id="journalClose" aria-label="Închide">×</button>
+      <div class="journal-header">
+        <h2 class="journal-title">Jurnalul Colecției ♥</h2>
+        <p class="journal-sub" id="journalSub">Sezonul 1 • 0 / 0 descoperite</p>
+      </div>
+      <div class="journal-list" id="journalList"></div>
+      <div class="journal-footer">
+        <button type="button" class="btn-reset-manual" id="btnResetManual">↺ Resetează sezonul curent</button>
+        <button type="button" class="btn-journal" id="btnJournalDone">Închide</button>
+      </div>
+    </div>
+  </div>
+
+  <script src = "date.js"></script>
+  <script src = "app.js"></script>
+</body>
+</html>
