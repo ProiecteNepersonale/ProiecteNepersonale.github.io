@@ -1239,6 +1239,13 @@
     }
   });
 
+  wishInputEl.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      btnSendWishEl.click();
+    }
+  });
+
   btnSendWishEl.addEventListener("click", () => {
     const text = wishInputEl.value.trim();
     if (!text) {

@@ -153,7 +153,7 @@ const POZE = [
     descriere: "Tineri îndrăgostiți."
   },
   {
-    src: "poze/poza5.jpeg",
+    src: "poze/poza21.jpeg",
     data: "31 Decembrie 2022",
     descriere: "Primul revelion împreună."
   }
