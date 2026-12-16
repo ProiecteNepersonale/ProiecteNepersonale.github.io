@@ -49,5 +49,5 @@ Aplicația include **4 secrete ascunse** contorizate separat în **Jurnalul Cole
 ├── index.html      # Structura paginii, SVG-ul borcanului și ferestrele modale
 ├── style.css       # Stiluri dark-mode, teme aniversare și animații CSS
 ├── date.js         # Fișierul de configurare (texte, poze, cupoane, secrete, WhatsApp)
-├── script.js       # Logica aplicației, senzori, localStorage și Easter egg-uri
+├── app.js       # Logica aplicației, senzori, localStorage și Easter egg-uri
 └── poze/           # Folderul cu imaginile folosite în galerie și surprize

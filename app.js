@@ -10,7 +10,7 @@
       });
       window.history.replaceState({}, document.title, window.location.pathname);
     }
-  } catch {}
+  } catch { }
 
   function escapeHtml(str) {
     return String(str || "")
@@ -108,12 +108,12 @@
     return null;
   }
 
-  let validPhotos = Array.isArray(POZE) ? POZE.map(normalizePhoto).filter(Boolean) : [];
-  const validMotive = Array.isArray(MOTIVE) ? MOTIVE.map((m) => String(m).trim()).filter(Boolean) : [];
-  const validIdei = Array.isArray(IDEI_DATE) ? IDEI_DATE.map((i) => String(i).trim()).filter(Boolean) : [];
-  const validCupoane = Array.isArray(CUPOANE) ? CUPOANE.filter((c) => c && c.titlu) : [];
-  const validBilete = Array.isArray(BILETE_BORCAN) ? BILETE_BORCAN.map((b) => String(b).trim()).filter(Boolean) : [];
-  const validSecrets = Array.isArray(SECRETE_ASCUNSE) ? SECRETE_ASCUNSE.filter((s) => s && s.id) : [];
+  let validPhotos = typeof POZE !== "undefined" && Array.isArray(POZE) ? POZE.map(normalizePhoto).filter(Boolean) : [];
+  const validMotive = typeof MOTIVE !== "undefined" && Array.isArray(MOTIVE) ? MOTIVE.map((m) => String(m).trim()).filter(Boolean) : [];
+  const validIdei = typeof IDEI_DATE !== "undefined" && Array.isArray(IDEI_DATE) ? IDEI_DATE.map((i) => String(i).trim()).filter(Boolean) : [];
+  const validCupoane = typeof CUPOANE !== "undefined" && Array.isArray(CUPOANE) ? CUPOANE.filter((c) => c && c.titlu) : [];
+  const validBilete = typeof BILETE_BORCAN !== "undefined" && Array.isArray(BILETE_BORCAN) ? BILETE_BORCAN.map((b) => String(b).trim()).filter(Boolean) : [];
+  const validSecrets = typeof SECRETE_ASCUNSE !== "undefined" && Array.isArray(SECRETE_ASCUNSE) ? SECRETE_ASCUNSE.filter((s) => s && s.id) : [];
 
   function getItemId(type, item) {
     if (type === "motiv") return "motiv_" + stableHash(item);
@@ -159,7 +159,7 @@
           unlockedIds: Array.isArray(raw.unlockedIds) ? raw.unlockedIds : []
         };
       }
-    } catch {}
+    } catch { }
     const fresh = {
       version: configuredVersion,
       season: 1,
@@ -173,7 +173,7 @@
   function saveCollectionState(state) {
     try {
       localStorage.setItem(STORAGE_PREFIX + "collection", JSON.stringify(state));
-    } catch {}
+    } catch { }
   }
 
   function markItemUnlocked(type, item) {
@@ -198,7 +198,7 @@
   function saveUnlockedSecrets(list) {
     try {
       localStorage.setItem(STORAGE_PREFIX + "secrets", JSON.stringify(list));
-    } catch {}
+    } catch { }
   }
 
   // 6. Pop-up pentru Secret / Easter Egg
@@ -354,10 +354,10 @@
       Object.keys(localStorage).forEach((k) => {
         if (k.startsWith(STORAGE_PREFIX + "seen_")) localStorage.removeItem(k);
       });
-    } catch {}
+    } catch { }
 
     if (navigator.vibrate) {
-      try { navigator.vibrate([40, 50, 80]); } catch {}
+      try { navigator.vibrate([40, 50, 80]); } catch { }
     }
 
     updateSeasonUI();
@@ -486,7 +486,7 @@
     spins.push(Date.now());
     try {
       localStorage.setItem(STORAGE_PREFIX + "spins", JSON.stringify(spins));
-    } catch {}
+    } catch { }
   }
 
   function getCooldownSeconds() {
@@ -506,14 +506,14 @@
           chosenIndex: typeof parsed.chosenIndex === "number" ? parsed.chosenIndex : null
         };
       }
-    } catch {}
+    } catch { }
     return { items: [], chosenIndex: null };
   }
 
   function saveRoundState(state) {
     try {
       localStorage.setItem(STORAGE_PREFIX + "round", JSON.stringify(state));
-    } catch {}
+    } catch { }
   }
 
   function resetRoundState() {
@@ -531,7 +531,7 @@
   function setSeenIds(category, list) {
     try {
       localStorage.setItem(STORAGE_PREFIX + "seen_" + category, JSON.stringify(list));
-    } catch {}
+    } catch { }
   }
 
   function getLastShown() {
@@ -545,7 +545,7 @@
   function setLastShown(obj) {
     try {
       localStorage.setItem(STORAGE_PREFIX + "last", JSON.stringify(obj));
-    } catch {}
+    } catch { }
   }
 
   function pickUniqueFromPool(category, pool) {
@@ -731,7 +731,7 @@
         saveRoundState(current);
 
         if (navigator.vibrate) {
-          try { navigator.vibrate([30, 40, 50]); } catch {}
+          try { navigator.vibrate([30, 40, 50]); } catch { }
         }
         renderChoicesSection();
       });
@@ -869,7 +869,7 @@
     clearTimeout(typingTimeout);
 
     if (navigator.vibrate) {
-      try { navigator.vibrate([25, 45, 25]); } catch {}
+      try { navigator.vibrate([25, 45, 25]); } catch { }
     }
 
     cardEl.classList.remove("is-sealed", "is-vip");
@@ -885,11 +885,10 @@
           <span class="seal-ring"></span>
           <span class="seal-core spinning" id="shuffleIcon">💖</div>
         </div>
-        <p class="mystery-hint" id="shuffleStatus">${
-          wasRevoked
-            ? "Decizia anterioară a fost resetată — începe o rundă nouă de 3..."
-            : "Se amestecă surprizele pentru tine..."
-        }</p>
+        <p class="mystery-hint" id="shuffleStatus">${wasRevoked
+        ? "Decizia anterioară a fost resetată — începe o rundă nouă de 3..."
+        : "Se amestecă surprizele pentru tine..."
+      }</p>
       </div>
     `;
 
@@ -993,7 +992,7 @@
       badgeEl.textContent = "🎟️ Cupon Special VIP";
 
       if (navigator.vibrate) {
-        try { navigator.vibrate([40, 40, 80]); } catch {}
+        try { navigator.vibrate([40, 40, 80]); } catch { }
       }
 
       const remaining = SPIN_LIMIT - stepNum;
@@ -1037,7 +1036,7 @@
     btnShakeJarEl.disabled = true;
 
     if (navigator.vibrate) {
-      try { navigator.vibrate([30, 50, 30, 50, 40]); } catch {}
+      try { navigator.vibrate([30, 50, 30, 50, 40]); } catch { }
     }
 
     unfoldedNoteEl.classList.add("hidden");
@@ -1093,7 +1092,7 @@
         Math.abs(acc.z - lastAcc.z);
 
       const now = Date.now();
-      if (delta > 26 && now - lastShakeTime > 2200) {
+      if (delta > 18 && now - lastShakeTime > 2000) {
         lastShakeTime = now;
         triggerJarShake();
       }
@@ -1111,8 +1110,12 @@
             window.addEventListener("devicemotion", handleDeviceMotion);
             btnMotionPermEl.textContent = "✓ Scuturatul telefonului este activ";
             setTimeout(() => btnMotionPermEl.classList.add("hidden"), 2000);
+          } else {
+            btnMotionPermEl.textContent = "⚠️ Permisiune refuzată (apasă pe borcan)";
           }
-        } catch {}
+        } catch {
+          btnMotionPermEl.textContent = "⚠️ Necesită HTTPS (apasă pe borcan)";
+        }
       });
     } else {
       window.addEventListener("devicemotion", handleDeviceMotion);
@@ -1177,7 +1180,7 @@
   function saveWishState(st) {
     try {
       localStorage.setItem(STORAGE_PREFIX + "wishes", JSON.stringify(st));
-    } catch {}
+    } catch { }
   }
 
   function syncWishUI() {
@@ -1209,7 +1212,7 @@
     }
 
     if (navigator.vibrate) {
-      try { navigator.vibrate([20, 40, 30]); } catch {}
+      try { navigator.vibrate([20, 40, 30]); } catch { }
     }
 
     const rect = nightSkyEl.getBoundingClientRect();
@@ -1257,8 +1260,9 @@
     wishPanelEl.classList.add("hidden");
     syncWishUI();
 
-    const waMsg = `✨ Am prins o stea căzătoare și mi-am pus o dorință: „${text}” ♥`;
-    window.open(buildWhatsAppUrl(waMsg), "_blank", "noopener,noreferrer");
+    const waUrl = buildWhatsAppUrl(`✨ Am prins o stea căzătoare și mi-am pus o dorință: „${text}” ♥`);
+    const win = window.open(waUrl, "_blank", "noopener,noreferrer");
+    if (!win) window.location.href = waUrl;
   });
 
   syncWishUI();
@@ -1304,13 +1308,13 @@
     greetingTapCount += 1;
 
     if (navigator.vibrate) {
-      try { navigator.vibrate(20); } catch {}
+      try { navigator.vibrate(20); } catch { }
     }
 
     if (greetingTapCount >= 7) {
       greetingTapCount = 0;
       if (navigator.vibrate) {
-        try { navigator.vibrate([100, 90, 100, 380, 100, 90, 100]); } catch {}
+        try { navigator.vibrate([100, 90, 100, 380, 100, 90, 100]); } catch { }
       }
       triggerHeartRain(3000);
       unlockSecret("secret_salut_7", true);
@@ -1323,10 +1327,10 @@
 
   secretFooterEl.addEventListener("click", () => {
     const now = Date.now();
-    if (now - lastFooterTap < 420) {
+    if (now - lastFooterTap < 650) {
       lastFooterTap = 0;
       if (navigator.vibrate) {
-        try { navigator.vibrate([35, 50, 70]); } catch {}
+        try { navigator.vibrate([35, 50, 70]); } catch { }
       }
       unlockSecret("secret_footer_dublu", true);
     } else {
