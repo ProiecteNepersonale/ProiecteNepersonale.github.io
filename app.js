@@ -20,7 +20,12 @@
       .replace(/"/g, "&quot;");
   }
 
-  // Hash stabil bazat pe conținut (permite adăugarea/reordonarea oricăror elemente în date.js)
+  function buildWhatsAppUrl(message) {
+    const cleanPhone = String(typeof NUMAR_WHATSAPP !== "undefined" ? NUMAR_WHATSAPP : "").replace(/\D/g, "");
+    return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+  }
+
+  // Hash stabil bazat pe conținut
   function stableHash(str) {
     let h1 = 0xdeadbeef;
     let h2 = 0x41c6ce57;
@@ -29,12 +34,8 @@
       h1 = Math.imul(h1 ^ ch, 2654435761);
       h2 = Math.imul(h2 ^ ch, 1597334677);
     }
-    h1 =
-      Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^
-      Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-    h2 =
-      Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^
-      Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
     return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
   }
 
@@ -53,25 +54,23 @@
   }
 
   // 2. Salut adaptat momentului zilei
+  const greetingPillEl = document.getElementById("greetingPill");
   function updateGreeting() {
     const hour = new Date().getHours();
-    const pill = document.getElementById("greetingPill");
     if (hour >= 5 && hour < 12) {
-      pill.textContent = "Bună dimineața, Criss ☀️";
+      greetingPillEl.textContent = "Bună dimineața, Criss ☀️";
     } else if (hour >= 12 && hour < 18) {
-      pill.textContent = "Bună ziua, Criss ✨";
+      greetingPillEl.textContent = "Bună ziua, Criss ✨";
     } else if (hour >= 18 && hour < 22) {
-      pill.textContent = "Bună seara, Criss 🌙";
+      greetingPillEl.textContent = "Bună seara, Criss 🌙";
     } else {
-      pill.textContent = "Noapte liniștită, Criss 💫";
+      greetingPillEl.textContent = "Noapte liniștită, Criss 💫";
     }
   }
   updateGreeting();
 
   // 3. Cronometru live din 15.06.2022 00:00
-  const startDate = new Date(
-    typeof DATA_INCEPUT !== "undefined" ? DATA_INCEPUT : "2022-06-15T00:00:00",
-  );
+  const startDate = new Date(typeof DATA_INCEPUT !== "undefined" ? DATA_INCEPUT : "2022-06-15T00:00:00");
   const daysEl = document.getElementById("days");
   const hoursEl = document.getElementById("hours");
   const minutesEl = document.getElementById("minutes");
@@ -103,108 +102,61 @@
       return {
         src: String(entry.src).trim(),
         data: entry.data ? String(entry.data).trim() : "",
-        descriere: entry.descriere ? String(entry.descriere).trim() : "",
+        descriere: entry.descriere ? String(entry.descriere).trim() : ""
       };
     }
     return null;
   }
 
-  let validPhotos = Array.isArray(POZE)
-    ? POZE.map(normalizePhoto).filter(Boolean)
-    : [];
-  const validMotive = Array.isArray(MOTIVE)
-    ? MOTIVE.map((m) => String(m).trim()).filter(Boolean)
-    : [];
-  const validIdei = Array.isArray(IDEI_DATE)
-    ? IDEI_DATE.map((i) => String(i).trim()).filter(Boolean)
-    : [];
-  const validCupoane = Array.isArray(CUPOANE)
-    ? CUPOANE.filter((c) => c && c.titlu)
-    : [];
-  const validBilete = Array.isArray(BILETE_BORCAN)
-    ? BILETE_BORCAN.map((b) => String(b).trim()).filter(Boolean)
-    : [];
+  let validPhotos = Array.isArray(POZE) ? POZE.map(normalizePhoto).filter(Boolean) : [];
+  const validMotive = Array.isArray(MOTIVE) ? MOTIVE.map((m) => String(m).trim()).filter(Boolean) : [];
+  const validIdei = Array.isArray(IDEI_DATE) ? IDEI_DATE.map((i) => String(i).trim()).filter(Boolean) : [];
+  const validCupoane = Array.isArray(CUPOANE) ? CUPOANE.filter((c) => c && c.titlu) : [];
+  const validBilete = Array.isArray(BILETE_BORCAN) ? BILETE_BORCAN.map((b) => String(b).trim()).filter(Boolean) : [];
+  const validSecrets = Array.isArray(SECRETE_ASCUNSE) ? SECRETE_ASCUNSE.filter((s) => s && s.id) : [];
 
   function getItemId(type, item) {
     if (type === "motiv") return "motiv_" + stableHash(item);
     if (type === "idee") return "idee_" + stableHash(item);
     if (type === "bilet") return "bilet_" + stableHash(item);
-    if (type === "cupon")
-      return "cupon_" + stableHash(item.titlu + "|" + (item.descriere || ""));
-    if (type === "poza")
-      return (
-        "poza_" + stableHash(item.src + "|" + item.data + "|" + item.descriere)
-      );
+    if (type === "cupon") return "cupon_" + stableHash(item.titlu + "|" + (item.descriere || ""));
+    if (type === "poza") return "poza_" + stableHash(item.src + "|" + item.data + "|" + item.descriere);
     return type + "_" + stableHash(JSON.stringify(item));
   }
 
   function buildFullCatalog() {
     const list = [];
     validMotive.forEach((m) => {
-      list.push({
-        id: getItemId("motiv", m),
-        type: "motiv",
-        icon: "💖",
-        cat: "Motiv",
-        text: m,
-      });
+      list.push({ id: getItemId("motiv", m), type: "motiv", icon: "💖", cat: "Motiv", text: m });
     });
     validIdei.forEach((i) => {
-      list.push({
-        id: getItemId("idee", i),
-        type: "idee",
-        icon: "✨",
-        cat: "Idee Date",
-        text: i,
-      });
+      list.push({ id: getItemId("idee", i), type: "idee", icon: "✨", cat: "Idee Date", text: i });
     });
     validCupoane.forEach((c) => {
-      list.push({
-        id: getItemId("cupon", c),
-        type: "cupon",
-        icon: "🎟️",
-        cat: "Cupon VIP",
-        text: c.titlu,
-      });
+      list.push({ id: getItemId("cupon", c), type: "cupon", icon: "🎟️", cat: "Cupon VIP", text: c.titlu });
     });
     validPhotos.forEach((p, idx) => {
       const label = p.descriere || p.data || `Amintirea #${idx + 1}`;
-      list.push({
-        id: getItemId("poza", p),
-        type: "poza",
-        icon: "📸",
-        cat: "Amintire",
-        text: label,
-      });
+      list.push({ id: getItemId("poza", p), type: "poza", icon: "📸", cat: "Amintire", text: label });
     });
     validBilete.forEach((b) => {
-      list.push({
-        id: getItemId("bilet", b),
-        type: "bilet",
-        icon: "🫙",
-        cat: "Bilețel Borcan",
-        text: b,
-      });
+      list.push({ id: getItemId("bilet", b), type: "bilet", icon: "🫙", cat: "Bilețel Borcan", text: b });
     });
     return list;
   }
 
-  // 5. Gestionare Stare Sezon & Colecție în localStorage
-  const configuredVersion =
-    typeof VERSIUNE_COLECTIE === "number" ? VERSIUNE_COLECTIE : 1;
+  // 5. Gestionare Stare Sezon, Colecție & Secrete în localStorage
+  const configuredVersion = typeof VERSIUNE_COLECTIE === "number" ? VERSIUNE_COLECTIE : 1;
 
   function getCollectionState() {
     try {
-      const raw = JSON.parse(
-        localStorage.getItem(STORAGE_PREFIX + "collection"),
-      );
+      const raw = JSON.parse(localStorage.getItem(STORAGE_PREFIX + "collection"));
       if (raw && raw.version === configuredVersion) {
         return {
           version: configuredVersion,
           season: typeof raw.season === "number" ? raw.season : 1,
-          completedSeasons:
-            typeof raw.completedSeasons === "number" ? raw.completedSeasons : 0,
-          unlockedIds: Array.isArray(raw.unlockedIds) ? raw.unlockedIds : [],
+          completedSeasons: typeof raw.completedSeasons === "number" ? raw.completedSeasons : 0,
+          unlockedIds: Array.isArray(raw.unlockedIds) ? raw.unlockedIds : []
         };
       }
     } catch {}
@@ -212,7 +164,7 @@
       version: configuredVersion,
       season: 1,
       completedSeasons: 0,
-      unlockedIds: [],
+      unlockedIds: []
     };
     saveCollectionState(fresh);
     return fresh;
@@ -220,10 +172,7 @@
 
   function saveCollectionState(state) {
     try {
-      localStorage.setItem(
-        STORAGE_PREFIX + "collection",
-        JSON.stringify(state),
-      );
+      localStorage.setItem(STORAGE_PREFIX + "collection", JSON.stringify(state));
     } catch {}
   }
 
@@ -237,7 +186,70 @@
     updateSeasonUI();
   }
 
-  // 6. UI Sezon & Jurnal de Colecție
+  function getUnlockedSecrets() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_PREFIX + "secrets"));
+      return Array.isArray(raw) ? raw : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveUnlockedSecrets(list) {
+    try {
+      localStorage.setItem(STORAGE_PREFIX + "secrets", JSON.stringify(list));
+    } catch {}
+  }
+
+  // 6. Pop-up pentru Secret / Easter Egg
+  const secretModalEl = document.getElementById("secretModal");
+  const secretPopupIconEl = document.getElementById("secretPopupIcon");
+  const secretPopupTitleEl = document.getElementById("secretPopupTitle");
+  const secretPopupMsgEl = document.getElementById("secretPopupMsg");
+  const secretWaBtnEl = document.getElementById("secretWaBtn");
+
+  function openSecretModal(secretObj) {
+    if (!secretObj) return;
+    secretPopupIconEl.textContent = secretObj.icon || "✨";
+    secretPopupTitleEl.textContent = secretObj.titlu;
+    secretPopupMsgEl.textContent = secretObj.mesaj;
+
+    if (secretObj.mesajWhatsApp) {
+      secretWaBtnEl.href = buildWhatsAppUrl(secretObj.mesajWhatsApp);
+      secretWaBtnEl.classList.remove("hidden");
+    } else {
+      secretWaBtnEl.classList.add("hidden");
+    }
+
+    secretModalEl.classList.add("open");
+  }
+
+  document.getElementById("secretClose").addEventListener("click", () => secretModalEl.classList.remove("open"));
+  document.getElementById("btnSecretOk").addEventListener("click", () => secretModalEl.classList.remove("open"));
+  secretModalEl.addEventListener("click", (e) => {
+    if (e.target === secretModalEl) secretModalEl.classList.remove("open");
+  });
+
+  function unlockSecret(secretId, showModalNow) {
+    const secretObj = validSecrets.find((s) => s.id === secretId);
+    if (!secretObj) return;
+
+    const unlocked = getUnlockedSecrets();
+    const isNew = !unlocked.includes(secretId);
+    if (isNew) {
+      unlocked.push(secretId);
+      saveUnlockedSecrets(unlocked);
+    }
+
+    if (showModalNow) {
+      openSecretModal(secretObj);
+    }
+    if (journalModalEl.classList.contains("open")) {
+      renderJournalModal();
+    }
+  }
+
+  // 7. UI Sezon & Jurnal de Colecție (inclusiv Secrete Ascunse)
   const seasonBarEl = document.getElementById("seasonBar");
   const seasonBadgeEl = document.getElementById("seasonBadge");
   const trophyPillEl = document.getElementById("trophyPill");
@@ -252,14 +264,9 @@
     const catalog = buildFullCatalog();
     const state = getCollectionState();
     const validIdSet = new Set(catalog.map((c) => c.id));
-    const unlockedCount = state.unlockedIds.filter((id) =>
-      validIdSet.has(id),
-    ).length;
+    const unlockedCount = state.unlockedIds.filter((id) => validIdSet.has(id)).length;
     const totalCount = catalog.length;
-    const pct =
-      totalCount > 0
-        ? Math.min(100, Math.round((unlockedCount / totalCount) * 100))
-        : 0;
+    const pct = totalCount > 0 ? Math.min(100, Math.round((unlockedCount / totalCount) * 100)) : 0;
 
     seasonBadgeEl.textContent = `✨ Sezonul ${state.season}`;
     seasonCountEl.textContent = `${unlockedCount} / ${totalCount} surprize descoperite (${pct}%)`;
@@ -287,7 +294,11 @@
     const unlockedSet = new Set(state.unlockedIds);
     const unlockedCount = catalog.filter((c) => unlockedSet.has(c.id)).length;
 
-    journalSubEl.textContent = `Sezonul ${state.season} • ${unlockedCount} / ${catalog.length} surprize descoperite`;
+    const unlockedSecrets = getUnlockedSecrets();
+    const validSecretIds = new Set(validSecrets.map((s) => s.id));
+    const foundSecretsCount = unlockedSecrets.filter((id) => validSecretIds.has(id)).length;
+
+    journalSubEl.textContent = `Sezonul ${state.season} • ${unlockedCount} / ${catalog.length} surprize • ${foundSecretsCount} / ${validSecrets.length} secrete`;
     journalListEl.innerHTML = "";
 
     catalog.forEach((entry) => {
@@ -295,14 +306,39 @@
       const row = document.createElement("div");
       row.className = "journal-item" + (isUnlocked ? "" : " is-locked");
       row.innerHTML = `
-            <span class="journal-item-icon">${isUnlocked ? entry.icon : "🔒"}</span>
-            <div class="journal-item-body">
-              <div class="journal-item-cat">${escapeHtml(entry.cat)}</div>
-              <div class="journal-item-text">${isUnlocked ? escapeHtml(entry.text) : "Surpriză nedescoperită încă..."}</div>
-            </div>
-          `;
+        <span class="journal-item-icon">${isUnlocked ? entry.icon : "🔒"}</span>
+        <div class="journal-item-body">
+          <div class="journal-item-cat">${escapeHtml(entry.cat)}</div>
+          <div class="journal-item-text">${isUnlocked ? escapeHtml(entry.text) : "Surpriză nedescoperită încă..."}</div>
+        </div>
+      `;
       journalListEl.appendChild(row);
     });
+
+    // Secțiunea separată de Secrete Ascunse (Easter Eggs)
+    if (validSecrets.length > 0) {
+      const divider = document.createElement("div");
+      divider.className = "journal-divider";
+      divider.innerHTML = `
+        <span>🕵️‍♀️ Secrete ascunse găsite</span>
+        <span>${foundSecretsCount} / ${validSecrets.length}</span>
+      `;
+      journalListEl.appendChild(divider);
+
+      validSecrets.forEach((sec, idx) => {
+        const isFound = unlockedSecrets.includes(sec.id);
+        const row = document.createElement("div");
+        row.className = "journal-item " + (isFound ? "is-secret-unlocked" : "is-locked");
+        row.innerHTML = `
+          <span class="journal-item-icon">${isFound ? escapeHtml(sec.icon) : "❓"}</span>
+          <div class="journal-item-body">
+            <div class="journal-item-cat">${isFound ? escapeHtml(sec.titlu) : `Secret ascuns #${idx + 1}`}</div>
+            <div class="journal-item-text">${isFound ? escapeHtml(sec.mesaj) : "Explorează pagina cu atenție ca să îl descoperi..."}</div>
+          </div>
+        `;
+        journalListEl.appendChild(row);
+      });
+    }
   }
 
   function startNewSeason(incrementCompleted) {
@@ -314,7 +350,6 @@
     state.unlockedIds = [];
     saveCollectionState(state);
 
-    // Resetăm și istoricul "seen" ca să poată retrage totul proaspăt în noul sezon
     try {
       Object.keys(localStorage).forEach((k) => {
         if (k.startsWith(STORAGE_PREFIX + "seen_")) localStorage.removeItem(k);
@@ -322,9 +357,7 @@
     } catch {}
 
     if (navigator.vibrate) {
-      try {
-        navigator.vibrate([40, 50, 80]);
-      } catch {}
+      try { navigator.vibrate([40, 50, 80]); } catch {}
     }
 
     updateSeasonUI();
@@ -337,12 +370,8 @@
     renderJournalModal();
     journalModalEl.classList.add("open");
   });
-  document
-    .getElementById("journalClose")
-    .addEventListener("click", () => journalModalEl.classList.remove("open"));
-  document
-    .getElementById("btnJournalDone")
-    .addEventListener("click", () => journalModalEl.classList.remove("open"));
+  document.getElementById("journalClose").addEventListener("click", () => journalModalEl.classList.remove("open"));
+  document.getElementById("btnJournalDone").addEventListener("click", () => journalModalEl.classList.remove("open"));
   journalModalEl.addEventListener("click", (e) => {
     if (e.target === journalModalEl) journalModalEl.classList.remove("open");
   });
@@ -368,7 +397,7 @@
     startNewSeason(false);
   });
 
-  // 7. Album Foto & Lightbox
+  // 8. Album Foto & Lightbox
   const albumGrid = document.getElementById("albumGrid");
   const albumSection = document.getElementById("albumSection");
   const lightbox = document.getElementById("lightbox");
@@ -395,9 +424,7 @@
     lightbox.classList.add("open");
   }
 
-  document
-    .getElementById("lightboxClose")
-    .addEventListener("click", () => lightbox.classList.remove("open"));
+  document.getElementById("lightboxClose").addEventListener("click", () => lightbox.classList.remove("open"));
   lightbox.addEventListener("click", (e) => {
     if (e.target === lightbox) lightbox.classList.remove("open");
   });
@@ -412,12 +439,12 @@
       const item = document.createElement("div");
       item.className = "album-item";
       item.innerHTML = `
-            <div class="heart-frame">
-              <div class="heart-frame-inner">
-                <img class="album-thumb" src="${escapeHtml(photo.src)}" alt="Amintire" loading="lazy" />
-              </div>
-            </div>
-          `;
+        <div class="heart-frame">
+          <div class="heart-frame-inner">
+            <img class="album-thumb" src="${escapeHtml(photo.src)}" alt="Amintire" loading="lazy" />
+          </div>
+        </div>
+      `;
       const img = item.querySelector("img");
       img.addEventListener("error", () => {
         item.remove();
@@ -434,20 +461,16 @@
   renderAlbum();
   updateSeasonUI();
 
-  // 8. Sistem selecție fără repetiții bazat pe ID-uri stabile + Limită 3 rotiri / minut
+  // 9. Sistem selecție fără repetiții + Limită 3 rotiri / minut
   const SPIN_LIMIT = 3;
   const SPIN_WINDOW_MS = 60000;
 
   function getRecentSpins() {
     const now = Date.now();
     try {
-      const raw =
-        JSON.parse(localStorage.getItem(STORAGE_PREFIX + "spins")) || [];
+      const raw = JSON.parse(localStorage.getItem(STORAGE_PREFIX + "spins")) || [];
       const valid = raw
-        .filter(
-          (ts) =>
-            typeof ts === "number" && ts <= now && now - ts < SPIN_WINDOW_MS,
-        )
+        .filter((ts) => typeof ts === "number" && ts <= now && now - ts < SPIN_WINDOW_MS)
         .sort((a, b) => a - b);
       if (valid.length !== raw.length) {
         localStorage.setItem(STORAGE_PREFIX + "spins", JSON.stringify(valid));
@@ -480,8 +503,7 @@
       if (parsed && Array.isArray(parsed.items)) {
         return {
           items: parsed.items.slice(0, SPIN_LIMIT),
-          chosenIndex:
-            typeof parsed.chosenIndex === "number" ? parsed.chosenIndex : null,
+          chosenIndex: typeof parsed.chosenIndex === "number" ? parsed.chosenIndex : null
         };
       }
     } catch {}
@@ -500,10 +522,7 @@
 
   function getSeenIds(category) {
     try {
-      return (
-        JSON.parse(localStorage.getItem(STORAGE_PREFIX + "seen_" + category)) ||
-        []
-      );
+      return JSON.parse(localStorage.getItem(STORAGE_PREFIX + "seen_" + category)) || [];
     } catch {
       return [];
     }
@@ -511,10 +530,7 @@
 
   function setSeenIds(category, list) {
     try {
-      localStorage.setItem(
-        STORAGE_PREFIX + "seen_" + category,
-        JSON.stringify(list),
-      );
+      localStorage.setItem(STORAGE_PREFIX + "seen_" + category, JSON.stringify(list));
     } catch {}
   }
 
@@ -540,9 +556,7 @@
     let seen = getSeenIds(category).filter((id) => validIds.has(id));
     const last = getLastShown();
 
-    let available = pool.filter(
-      (item) => !seen.includes(getItemId(category, item)),
-    );
+    let available = pool.filter((item) => !seen.includes(getItemId(category, item)));
 
     if (available.length === 0) {
       seen = [];
@@ -565,31 +579,21 @@
       motiv: validMotive,
       idee: validIdei,
       poza: validPhotos,
-      cupon: validCupoane,
+      cupon: validCupoane
     };
 
-    const standardTypes = ["motiv", "idee", "poza"].filter(
-      (t) => pools[t].length > 0,
-    );
+    const standardTypes = ["motiv", "idee", "poza"].filter((t) => pools[t].length > 0);
     const hasCoupons = pools.cupon.length > 0;
     const last = getLastShown();
 
     let chosenType = null;
 
-    const allowCouponNow =
-      hasCoupons &&
-      !(last && last.type === "cupon" && standardTypes.length > 0);
-    if (
-      allowCouponNow &&
-      (standardTypes.length === 0 || Math.random() < 0.24)
-    ) {
+    const allowCouponNow = hasCoupons && !(last && last.type === "cupon" && standardTypes.length > 0);
+    if (allowCouponNow && (standardTypes.length === 0 || Math.random() < 0.24)) {
       chosenType = "cupon";
     } else if (standardTypes.length > 0) {
-      const nonRepeatedTypes = standardTypes.filter(
-        (t) => !(last && last.type === t),
-      );
-      const candidates =
-        nonRepeatedTypes.length > 0 ? nonRepeatedTypes : standardTypes;
+      const nonRepeatedTypes = standardTypes.filter((t) => !(last && last.type === t));
+      const candidates = nonRepeatedTypes.length > 0 ? nonRepeatedTypes : standardTypes;
       chosenType = candidates[Math.floor(Math.random() * candidates.length)];
     } else if (hasCoupons) {
       chosenType = "cupon";
@@ -612,7 +616,7 @@
         title: item.data.titlu,
         desc: item.data.descriere,
         photoSrc: "",
-        waMessage: `Bună! Din cele 3 variante, am ales cuponul VIP: "${item.data.titlu}" ❤️`,
+        waMessage: `Bună! Din cele 3 variante, am ales cuponul VIP: "${item.data.titlu}" ❤️`
       };
     }
     if (item.type === "motiv") {
@@ -622,7 +626,7 @@
         title: `„${item.data}”`,
         desc: "",
         photoSrc: "",
-        waMessage: `Bună! Din cele 3 variante, am ales acest gând: „${item.data}” ❤️`,
+        waMessage: `Bună! Din cele 3 variante, am ales acest gând: „${item.data}” ❤️`
       };
     }
     if (item.type === "idee") {
@@ -632,30 +636,24 @@
         title: item.data,
         desc: "",
         photoSrc: "",
-        waMessage: `Bună! Din cele 3 variante, am ales ideea asta pentru noi: "${item.data}" ❤️`,
+        waMessage: `Bună! Din cele 3 variante, am ales ideea asta pentru noi: "${item.data}" ❤️`
       };
     }
-    const photoLabel =
-      item.data.descriere || item.data.data || "Amintirea noastră preferată";
+    const photoLabel = item.data.descriere || item.data.data || "Amintirea noastră preferată";
     return {
       type: "poza",
       badge: "📸 Amintirea noastră",
       title: photoLabel,
       desc: item.data.descriere && item.data.data ? item.data.data : "",
       photoSrc: item.data.src,
-      waMessage: `Bună! Din cele 3 variante, am ales amintirea noastră: "${photoLabel}" ❤️`,
+      waMessage: `Bună! Din cele 3 variante, am ales amintirea noastră: "${photoLabel}" ❤️`
     };
   }
 
-  // 9. Randare secțiune "Ultimele 3 variante — Alege una singură"
+  // 10. Randare secțiune "Ultimele 3 variante — Alege una singură"
   const choicesSectionEl = document.getElementById("choicesSection");
   const choicesSubtitleEl = document.getElementById("choicesSubtitle");
   const choicesListEl = document.getElementById("choicesList");
-
-  function buildWhatsAppUrl(message) {
-    const cleanPhone = String(NUMAR_WHATSAPP || "").replace(/\D/g, "");
-    return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
-  }
 
   function renderChoicesSection() {
     const round = getRoundState();
@@ -666,17 +664,12 @@
     }
 
     choicesSectionEl.classList.remove("hidden");
-    const hasChosen =
-      round.chosenIndex !== null &&
-      round.chosenIndex >= 0 &&
-      round.chosenIndex < round.items.length;
+    const hasChosen = round.chosenIndex !== null && round.chosenIndex >= 0 && round.chosenIndex < round.items.length;
 
     if (hasChosen) {
-      choicesSubtitleEl.textContent =
-        "Ai ales varianta ta pentru această rundă ♥ (Se resetează dacă tragi din nou după cooldown)";
+      choicesSubtitleEl.textContent = "Ai ales varianta ta pentru această rundă ♥ (Se resetează dacă tragi din nou după cooldown)";
     } else {
-      choicesSubtitleEl.textContent =
-        "Poți alege una singură dintre cele 3 variante de mai jos";
+      choicesSubtitleEl.textContent = "Poți alege una singură dintre cele 3 variante de mai jos";
     }
 
     choicesListEl.innerHTML = "";
@@ -702,10 +695,7 @@
       if (!hasChosen) {
         actionHtml = `<button type="button" class="btn-pick-choice" data-pick-index="${idx}">♥ Alege această variantă</button>`;
       } else if (isThisChosen) {
-        const btnLabel =
-          entry.type === "cupon"
-            ? "💬 Revendică pe WhatsApp"
-            : "💬 Trimite alegerea pe WhatsApp";
+        const btnLabel = entry.type === "cupon" ? "💬 Revendică pe WhatsApp" : "💬 Trimite alegerea pe WhatsApp";
         actionHtml = `<a class="btn-whatsapp" href="${buildWhatsAppUrl(entry.waMessage)}" target="_blank" rel="noopener noreferrer">${btnLabel}</a>`;
       }
 
@@ -714,19 +704,19 @@
         : "";
 
       card.innerHTML = `
-            <div class="choice-top">
-              <span class="choice-tag">#${idx + 1} • ${escapeHtml(entry.badge)}</span>
-              ${statusHtml}
-            </div>
-            <div class="choice-body">
-              ${thumbHtml}
-              <div class="choice-text-wrap">
-                <div class="choice-item-title">${escapeHtml(entry.title)}</div>
-                ${entry.desc ? `<div class="choice-item-desc">${escapeHtml(entry.desc)}</div>` : ""}
-              </div>
-            </div>
-            ${actionHtml}
-          `;
+        <div class="choice-top">
+          <span class="choice-tag">#${idx + 1} • ${escapeHtml(entry.badge)}</span>
+          ${statusHtml}
+        </div>
+        <div class="choice-body">
+          ${thumbHtml}
+          <div class="choice-text-wrap">
+            <div class="choice-item-title">${escapeHtml(entry.title)}</div>
+            ${entry.desc ? `<div class="choice-item-desc">${escapeHtml(entry.desc)}</div>` : ""}
+          </div>
+        </div>
+        ${actionHtml}
+      `;
 
       choicesListEl.appendChild(card);
     });
@@ -735,23 +725,20 @@
       btn.addEventListener("click", () => {
         const idx = Number(btn.getAttribute("data-pick-index"));
         const current = getRoundState();
-        if (current.items.length < SPIN_LIMIT || current.chosenIndex !== null)
-          return;
+        if (current.items.length < SPIN_LIMIT || current.chosenIndex !== null) return;
 
         current.chosenIndex = idx;
         saveRoundState(current);
 
         if (navigator.vibrate) {
-          try {
-            navigator.vibrate([30, 40, 50]);
-          } catch {}
+          try { navigator.vibrate([30, 40, 50]); } catch {}
         }
         renderChoicesSection();
       });
     });
   }
 
-  // 10. Suspans la intrare + Animație de dezvăluire + Sincronizare limită
+  // 11. Suspans la intrare + Animație de dezvăluire + Sincronizare limită
   const cardEl = document.getElementById("surpriseCard");
   const badgeEl = document.getElementById("categoryBadge");
   const roundPillEl = document.getElementById("roundPill");
@@ -773,8 +760,7 @@
         revealBtn.innerHTML = `<span>⏳</span> Mai așteaptă ${sec}s...`;
       }
       if (mysteryHint) {
-        mysteryHint.textContent =
-          "Ai tras deja cele 3 variante din acest minut ♥ Alege una dintre ele mai jos.";
+        mysteryHint.textContent = "Ai tras deja cele 3 variante din acest minut ♥ Alege una dintre ele mai jos.";
       }
       if (!isAnimating) {
         btnAnotherEl.disabled = true;
@@ -787,8 +773,7 @@
         revealBtn.innerHTML = `<span>✨</span> Deschide surpriza`;
       }
       if (mysteryHint) {
-        mysteryHint.textContent =
-          "Apasă mai jos ca să descoperi ce ți-am pregătit de data aceasta";
+        mysteryHint.textContent = "Apasă mai jos ca să descoperi ce ți-am pregătit de data aceasta";
       }
       if (!isAnimating) {
         btnAnotherEl.disabled = false;
@@ -801,9 +786,7 @@
   setInterval(syncCooldownUI, 500);
 
   function spawnBurst(isVip) {
-    const icons = isVip
-      ? ["✨", "🎟️", "💛", "♥", "⭐"]
-      : ["♥", "💖", "✨", "💕"];
+    const icons = isVip ? ["✨", "🎟️", "💛", "♥", "⭐"] : ["♥", "💖", "✨", "💕"];
     for (let i = 0; i < 14; i++) {
       const el = document.createElement("span");
       el.className = "burst-particle";
@@ -842,19 +825,19 @@
     footerEl.classList.add("hidden");
 
     bodyEl.innerHTML = `
-          <div class="mystery-box">
-            <div class="seal-wrapper">
-              <span class="seal-ring"></span>
-              <span class="seal-ring"></span>
-              <div class="seal-core">♥</div>
-            </div>
-            <h2 class="mystery-title">O mică surpriză te așteaptă...</h2>
-            <p class="mystery-hint" id="mysteryHint">Apasă mai jos ca să descoperi ce ți-am pregătit de data aceasta</p>
-            <button type="button" class="btn-reveal" id="btnReveal">
-              <span>✨</span> Deschide surpriza
-            </button>
-          </div>
-        `;
+      <div class="mystery-box">
+        <div class="seal-wrapper">
+          <span class="seal-ring"></span>
+          <span class="seal-ring"></span>
+          <div class="seal-core">♥</div>
+        </div>
+        <h2 class="mystery-title">O mică surpriză te așteaptă...</h2>
+        <p class="mystery-hint" id="mysteryHint">Apasă mai jos ca să descoperi ce ți-am pregătit de data aceasta</p>
+        <button type="button" class="btn-reveal" id="btnReveal">
+          <span>✨</span> Deschide surpriza
+        </button>
+      </div>
+    `;
 
     document.getElementById("btnReveal").addEventListener("click", () => {
       revealWithSuspense(1550);
@@ -886,9 +869,7 @@
     clearTimeout(typingTimeout);
 
     if (navigator.vibrate) {
-      try {
-        navigator.vibrate([25, 45, 25]);
-      } catch {}
+      try { navigator.vibrate([25, 45, 25]); } catch {}
     }
 
     cardEl.classList.remove("is-sealed", "is-vip");
@@ -899,18 +880,18 @@
     let tick = 0;
 
     bodyEl.innerHTML = `
-          <div class="mystery-box">
-            <div class="seal-wrapper">
-              <span class="seal-ring"></span>
-              <span class="seal-core spinning" id="shuffleIcon">💖</div>
-            </div>
-            <p class="mystery-hint" id="shuffleStatus">${
-              wasRevoked
-                ? "Decizia anterioară a fost resetată — începe o rundă nouă de 3..."
-                : "Se amestecă surprizele pentru tine..."
-            }</p>
-          </div>
-        `;
+      <div class="mystery-box">
+        <div class="seal-wrapper">
+          <span class="seal-ring"></span>
+          <span class="seal-core spinning" id="shuffleIcon">💖</div>
+        </div>
+        <p class="mystery-hint" id="shuffleStatus">${
+          wasRevoked
+            ? "Decizia anterioară a fost resetată — începe o rundă nouă de 3..."
+            : "Se amestecă surprizele pentru tine..."
+        }</p>
+      </div>
+    `;
 
     const iconEl = document.getElementById("shuffleIcon");
     const statusEl = document.getElementById("shuffleStatus");
@@ -937,7 +918,6 @@
     const item = chooseNextCard();
     if (!item) return;
 
-    // Marcăm surpriza în Jurnalul de Colecție
     markItemUnlocked(item.type, item.data);
 
     const round = getRoundState();
@@ -982,19 +962,19 @@
       let metaHtml = "";
       if (hasDate || hasDesc) {
         metaHtml = `<div class="photo-meta">
-              ${hasDate ? `<span class="photo-date-pill">${escapeHtml(item.data.data)}</span>` : ""}
-              ${hasDesc ? `<p class="photo-desc-text">${escapeHtml(item.data.descriere)}</p>` : ""}
-            </div>`;
+          ${hasDate ? `<span class="photo-date-pill">${escapeHtml(item.data.data)}</span>` : ""}
+          ${hasDesc ? `<p class="photo-desc-text">${escapeHtml(item.data.descriere)}</p>` : ""}
+        </div>`;
       }
 
       contentWrap.innerHTML = `
-            <div class="heart-frame">
-              <div class="heart-frame-inner">
-                <img class="surprise-photo" src="${escapeHtml(item.data.src)}" alt="Amintire" />
-              </div>
-            </div>
-            ${metaHtml}
-          `;
+        <div class="heart-frame">
+          <div class="heart-frame-inner">
+            <img class="surprise-photo" src="${escapeHtml(item.data.src)}" alt="Amintire" />
+          </div>
+        </div>
+        ${metaHtml}
+      `;
 
       const img = contentWrap.querySelector("img");
       img.addEventListener("error", () => {
@@ -1013,9 +993,7 @@
       badgeEl.textContent = "🎟️ Cupon Special VIP";
 
       if (navigator.vibrate) {
-        try {
-          navigator.vibrate([40, 40, 80]);
-        } catch {}
+        try { navigator.vibrate([40, 40, 80]); } catch {}
       }
 
       const remaining = SPIN_LIMIT - stepNum;
@@ -1025,10 +1003,10 @@
           : "Alege-l din lista de 3 variante de mai jos ca să îl revendici ♥";
 
       contentWrap.innerHTML = `
-            <h2 class="coupon-title">${escapeHtml(item.data.titlu)}</h2>
-            <p class="coupon-desc">${escapeHtml(item.data.descriere)}</p>
-            <div class="round-hint-pill">${hintText}</div>
-          `;
+        <h2 class="coupon-title">${escapeHtml(item.data.titlu)}</h2>
+        <p class="coupon-desc">${escapeHtml(item.data.descriere)}</p>
+        <div class="round-hint-pill">${hintText}</div>
+      `;
 
       bodyEl.appendChild(contentWrap);
       spawnBurst(true);
@@ -1042,7 +1020,7 @@
   });
 
   // ============================================================
-  // 11. BORCANUL CU BILEȚELE (Animație completă + Accelerometru)
+  // 12. BORCANUL CU BILEȚELE (Animație completă + Accelerometru)
   // ============================================================
   const jarVisualEl = document.getElementById("jarVisual");
   const flyingNoteEl = document.getElementById("flyingNote");
@@ -1059,34 +1037,28 @@
     btnShakeJarEl.disabled = true;
 
     if (navigator.vibrate) {
-      try {
-        navigator.vibrate([30, 50, 30, 50, 40]);
-      } catch {}
+      try { navigator.vibrate([30, 50, 30, 50, 40]); } catch {}
     }
 
-    // Ascundem bilețelul anterior dacă era deschis
     unfoldedNoteEl.classList.add("hidden");
     flyingNoteEl.classList.remove("animate-out");
 
-    // Etapa 1: Scuturarea borcanului
     jarVisualEl.classList.remove("is-shaking", "is-opening");
     void jarVisualEl.offsetWidth;
     jarVisualEl.classList.add("is-shaking");
 
-    // Etapa 2: Sare dopul și iese bilețelul din borcan
     setTimeout(() => {
       jarVisualEl.classList.add("is-opening");
       flyingNoteEl.classList.add("animate-out");
     }, 550);
 
-    // Etapa 3: Se desface bilețelul și afișează mesajul
     setTimeout(() => {
       const chosenNote = pickUniqueFromPool("bilet", validBilete);
       if (chosenNote) {
         markItemUnlocked("bilet", chosenNote);
         noteTextEl.textContent = `„${chosenNote}”`;
         noteWaBtnEl.href = buildWhatsAppUrl(
-          `Bună! Am scuturat borcanul și mi-a picat bilețelul: „${chosenNote}” ♥`,
+          `Bună! Am scuturat borcanul și mi-a picat bilețelul: „${chosenNote}” ♥`
         );
         unfoldedNoteEl.classList.remove("hidden");
       }
@@ -1107,7 +1079,6 @@
     }
   });
 
-  // Detectare scuturare telefon (DeviceMotion)
   let lastShakeTime = 0;
   let lastAcc = { x: null, y: null, z: null };
 
@@ -1132,7 +1103,6 @@
 
   if (typeof window.DeviceMotionEvent !== "undefined") {
     if (typeof DeviceMotionEvent.requestPermission === "function") {
-      // iOS 13+: necesită apăsare explicită
       btnMotionPermEl.classList.remove("hidden");
       btnMotionPermEl.addEventListener("click", async () => {
         try {
@@ -1145,13 +1115,12 @@
         } catch {}
       });
     } else {
-      // Android / browsere standard
       window.addEventListener("devicemotion", handleDeviceMotion);
     }
   }
 
   // ============================================================
-  // 12. CERUL CU STEA CĂZĂTOARE (FĂ O DORINȚĂ — MAX 3 / ZI)
+  // 13. CERUL CU STEA CĂZĂTOARE (FĂ O DORINȚĂ — MAX 3 / ZI)
   // ============================================================
   const nightSkyEl = document.getElementById("nightSky");
   const skyPromptEl = document.getElementById("skyPrompt");
@@ -1163,7 +1132,6 @@
   const lastWishBoxEl = document.getElementById("lastWishBox");
   const DAILY_WISH_LIMIT = 3;
 
-  // Stele fixe care sclipesc pe cer
   for (let i = 0; i < 24; i++) {
     const dot = document.createElement("span");
     dot.className = "twinkle-star";
@@ -1174,10 +1142,7 @@
     nightSkyEl.appendChild(dot);
   }
 
-  // Populăm sugestiile rapide din date.js
-  const wishSuggestions = Array.isArray(SUGESTII_DORINTE)
-    ? SUGESTII_DORINTE
-    : [];
+  const wishSuggestions = Array.isArray(SUGESTII_DORINTE) ? SUGESTII_DORINTE : [];
   wishSuggestions.forEach((text) => {
     const chip = document.createElement("button");
     chip.type = "button";
@@ -1198,15 +1163,11 @@
   function getWishState() {
     const today = getTodayKey();
     try {
-      const raw =
-        JSON.parse(localStorage.getItem(STORAGE_PREFIX + "wishes")) || {};
+      const raw = JSON.parse(localStorage.getItem(STORAGE_PREFIX + "wishes")) || {};
       return {
-        date: raw.date === today ? today : today,
-        countToday:
-          raw.date === today && typeof raw.countToday === "number"
-            ? raw.countToday
-            : 0,
-        lastWish: typeof raw.lastWish === "string" ? raw.lastWish : "",
+        date: today,
+        countToday: raw.date === today && typeof raw.countToday === "number" ? raw.countToday : 0,
+        lastWish: typeof raw.lastWish === "string" ? raw.lastWish : ""
       };
     } catch {
       return { date: today, countToday: 0, lastWish: "" };
@@ -1225,11 +1186,9 @@
 
     if (remaining > 0) {
       wishQuotaLabelEl.textContent = `Mai ai ${remaining} ${remaining === 1 ? "stea norocoasă" : "stele norocoase"} azi`;
-      skyPromptEl.textContent =
-        "✨ Atinge cerul ca să chemi o stea căzătoare...";
+      skyPromptEl.textContent = "✨ Atinge cerul ca să chemi o stea căzătoare...";
     } else {
-      wishQuotaLabelEl.textContent =
-        "Ai folosit toate cele 3 stele de azi ♥ Revino mâine!";
+      wishQuotaLabelEl.textContent = "Ai folosit toate cele 3 stele de azi ♥ Revino mâine!";
       skyPromptEl.textContent = "🌙 Stelele de azi au fost prinse ♥";
       wishPanelEl.classList.add("hidden");
     }
@@ -1250,9 +1209,7 @@
     }
 
     if (navigator.vibrate) {
-      try {
-        navigator.vibrate([20, 40, 30]);
-      } catch {}
+      try { navigator.vibrate([20, 40, 30]); } catch {}
     }
 
     const rect = nightSkyEl.getBoundingClientRect();
@@ -1305,6 +1262,129 @@
   });
 
   syncWishUI();
+
+  // ============================================================
+  // 14. EASTER EGG-URI & MOMENTE SPECIALE AUTOMATE
+  // ============================================================
+  const heartRainLayerEl = document.getElementById("heartRainLayer");
+
+  function triggerHeartRain(durationMs) {
+    const icons = ["♥", "💖", "💕", "💓", "💗", "✨"];
+    const start = Date.now();
+
+    const rainInterval = setInterval(() => {
+      if (Date.now() - start > durationMs) {
+        clearInterval(rainInterval);
+        return;
+      }
+      for (let i = 0; i < 4; i++) {
+        const drop = document.createElement("span");
+        drop.className = "rain-heart";
+        drop.textContent = icons[Math.floor(Math.random() * icons.length)];
+        drop.style.left = `${Math.random() * 96}%`;
+        drop.style.fontSize = `${16 + Math.random() * 16}px`;
+        const fallDur = 1.6 + Math.random() * 1.4;
+        drop.style.animationDuration = `${fallDur}s`;
+        heartRainLayerEl.appendChild(drop);
+        setTimeout(() => drop.remove(), fallDur * 1000 + 100);
+      }
+    }, 110);
+  }
+
+  // Secret #1: 7 atingeri rapide pe insigna de salut ("Bună, Criss ♥")
+  let greetingTapCount = 0;
+  let lastGreetingTap = 0;
+
+  greetingPillEl.addEventListener("click", () => {
+    const now = Date.now();
+    if (now - lastGreetingTap > 2200) {
+      greetingTapCount = 0;
+    }
+    lastGreetingTap = now;
+    greetingTapCount += 1;
+
+    if (navigator.vibrate) {
+      try { navigator.vibrate(20); } catch {}
+    }
+
+    if (greetingTapCount >= 7) {
+      greetingTapCount = 0;
+      if (navigator.vibrate) {
+        try { navigator.vibrate([100, 90, 100, 380, 100, 90, 100]); } catch {}
+      }
+      triggerHeartRain(3000);
+      unlockSecret("secret_salut_7", true);
+    }
+  });
+
+  // Secret #2: Dublu-tap pe textul din subsol ("Făcut special pentru Criss ♥")
+  const secretFooterEl = document.getElementById("secretFooter");
+  let lastFooterTap = 0;
+
+  secretFooterEl.addEventListener("click", () => {
+    const now = Date.now();
+    if (now - lastFooterTap < 420) {
+      lastFooterTap = 0;
+      if (navigator.vibrate) {
+        try { navigator.vibrate([35, 50, 70]); } catch {}
+      }
+      unlockSecret("secret_footer_dublu", true);
+    } else {
+      lastFooterTap = now;
+    }
+  });
+
+  // Secret #3 (Ora Oglindă) & Secret #4 (Data de 15 a fiecărei luni)
+  const anniversaryBannerEl = document.getElementById("anniversaryBanner");
+  const anniversaryTextEl = document.getElementById("anniversaryText");
+  const magicBannerEl = document.getElementById("magicBanner");
+  const magicTextEl = document.getElementById("magicText");
+  const magicHoursList = Array.isArray(ORE_MAGICE) ? ORE_MAGICE : ["11:11", "15:06", "22:22"];
+  let lastShownMagicMinute = "";
+
+  function checkTimeAndDateSecrets() {
+    const now = new Date();
+
+    // Verificare data de 15 a lunii (Aniversare lunară automată)
+    if (now.getDate() === 15) {
+      document.body.classList.add("is-anniversary-day");
+      const totalMonths =
+        (now.getFullYear() - startDate.getFullYear()) * 12 +
+        (now.getMonth() - startDate.getMonth());
+
+      if (totalMonths > 0) {
+        anniversaryTextEl.textContent = `La mulți ani pentru încă o lună împreună! 🥂 (${totalMonths} luni de iubire)`;
+      } else {
+        anniversaryTextEl.textContent = "La mulți ani pentru încă o lună împreună! 🥂";
+      }
+      anniversaryBannerEl.classList.remove("hidden");
+      unlockSecret("secret_ziua_15", false);
+    } else {
+      document.body.classList.remove("is-anniversary-day");
+      anniversaryBannerEl.classList.add("hidden");
+    }
+
+    // Verificare Ora Oglindă (11:11, 15:06, 22:22)
+    const hh = String(now.getHours()).padStart(2, "0");
+    const mm = String(now.getMinutes()).padStart(2, "0");
+    const currentHHMM = `${hh}:${mm}`;
+
+    if (magicHoursList.includes(currentHHMM)) {
+      magicTextEl.textContent = `Ai prins ora noastră magică (${currentHHMM})! Fă-ți o dorință acum ✨`;
+      magicBannerEl.classList.remove("hidden");
+
+      const minuteStamp = `${getTodayKey()}_${currentHHMM}`;
+      const isFirstTimeThisMinute = lastShownMagicMinute !== minuteStamp;
+      lastShownMagicMinute = minuteStamp;
+      unlockSecret("secret_ora_magica", isFirstTimeThisMinute);
+    } else {
+      magicBannerEl.classList.add("hidden");
+    }
+  }
+
+  checkTimeAndDateSecrets();
+  setInterval(checkTimeAndDateSecrets, 15000);
+
   // Pornim în starea sigilată de suspans
   renderSealedState();
 })();

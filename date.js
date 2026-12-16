@@ -11,8 +11,45 @@ const DATA_INCEPUT = "2022-06-15T00:00:00";
 // 3. Versiunea colecției (schimbă din 1 în 2 doar dacă vrei să îi resetezi forțat progresul de la distanță)
 const VERSIUNE_COLECTIE = 1;
 
+// 4. Orele magice (ora oglindă) care declanșează bannerul special și secretul #3
+const ORE_MAGICE = ["11:11", "15:06", "22:22"];
+
 // ============================================================
-// 4. POZELE VOASTRE (poți adăuga ORICÂTE poze vrei în folderul "poze/")
+// 5. SECRETE ASCUNSE / EASTER EGGS (poți personaliza mesajele)
+// ============================================================
+const SECRETE_ASCUNSE = [
+  {
+    id: "secret_salut_7",
+    icon: "💓",
+    titlu: "Secretul #1: Supradoză de iubire",
+    mesaj: "Ai găsit secretul #1! Primești un pupic extra data viitoare ♥",
+    mesajWhatsApp: "Bună! Am descoperit Secretul #1 (Supradoza de iubire) și îmi revendic pupicul extra ♥"
+  },
+  {
+    id: "secret_footer_dublu",
+    icon: "📜",
+    titlu: "Secretul #2: Certificat de autenticitate",
+    mesaj: "Cod scris cu drag special pentru tine, Criss — versiunea 2.0 ♥",
+    mesajWhatsApp: "Bună! Am găsit secretul ascuns din subsolul paginii tale ♥"
+  },
+  {
+    id: "secret_ora_magica",
+    icon: "🕰️",
+    titlu: "Secretul #3: Ora noastră magică",
+    mesaj: "Ai prins o oră oglindă pe site! Se spune că dorințele puse acum se îndeplinesc ✨",
+    mesajWhatsApp: "Bună! Am prins ora magică pe site-ul nostru ✨"
+  },
+  {
+    id: "secret_ziua_15",
+    icon: "🥂",
+    titlu: "Secretul #4: Ziua noastră (15)",
+    mesaj: "Ai intrat chiar pe data de 15 a lunii — ziua în care povestea noastră a început ♥",
+    mesajWhatsApp: "La mulți ani nouă pentru încă o lună împreună! 🥂♥"
+  }
+];
+
+// ============================================================
+// 6. POZELE VOASTRE (poți adăuga ORICÂTE poze vrei în folderul "poze/")
 // ============================================================
 const POZE = [
   {
@@ -123,7 +160,7 @@ const POZE = [
 ];
 
 // ============================================================
-// 5. MOTIVELE TALE (poți adăuga oricâte dorești)
+// 7. MOTIVELE TALE (poți adăuga oricâte dorești)
 // ============================================================
 const MOTIVE = [
   "Pentru felul în care îmi faci ziua mai bună doar printr-un simplu zâmbet.",
@@ -132,7 +169,7 @@ const MOTIVE = [
 ];
 
 // ============================================================
-// 6. IDEILE TALE DE ACTIVITĂȚI / DATE NIGHT (poți adăuga oricâte dorești)
+// 8. IDEILE TALE DE ACTIVITĂȚI / DATE NIGHT (poți adăuga oricâte dorești)
 // ============================================================
 const IDEI_DATE = [
   "Azi alegem un film fără să ne uităm înainte la trailer.",
@@ -141,7 +178,7 @@ const IDEI_DATE = [
 ];
 
 // ============================================================
-// 7. BILEȚELE PENTRU BORCANUL CU SURPRIZE (poți adăuga oricâte dorești)
+// 9. BILEȚELE PENTRU BORCANUL CU SURPRIZE (poți adăuga oricâte dorești)
 // ============================================================
 const BILETE_BORCAN = [
   "Trimite-mi chiar acum un selfie cu fața pe care o faci când citești asta ♥",
@@ -159,7 +196,7 @@ const BILETE_BORCAN = [
 ];
 
 // ============================================================
-// 8. CUPOANE VIP DE RĂSFĂȚ (poți adăuga oricâte dorești)
+// 10. CUPOANE VIP DE RĂSFĂȚ (poți adăuga oricâte dorești)
 // ============================================================
 const CUPOANE = [
   {
@@ -245,7 +282,7 @@ const CUPOANE = [
 ];
 
 // ============================================================
-// 9. SUGESTII RAPIDE PENTRU DORINȚE (opțional — poți adăuga oricâte)
+// 11. SUGESTII RAPIDE PENTRU DORINȚE (opțional — poți adăuga oricâte)
 // ============================================================
 const SUGESTII_DORINTE = [
   "Mi-e poftă de ceva dulce azi 🍫",

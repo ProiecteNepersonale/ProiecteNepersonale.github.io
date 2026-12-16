@@ -7,18 +7,33 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="style.css?v=1" />
 </head>
 <body>
   <div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
+  <div class="heart-rain-layer" id="heartRainLayer" aria-hidden="true"></div>
 
   <main class="container">
     <header>
-      <div class="greeting-pill" id="greetingPill">Bună, Criss ♥</div>
+      <button type="button" class="greeting-pill" id="greetingPill">Bună, Criss ♥</button>
       <h1>Pentru Criss ♥</h1>
       <p class="subtitle">Fiecare atingere ascunde un mic gând pentru tine</p>
     </header>
 
+    <!-- Banner automat pentru Aniversarea Lunară (data de 15) -->
+    <div class="special-banner anniversary-banner hidden" id="anniversaryBanner" role="status">
+      <span class="banner-icon">🥂</span>
+      <div class="banner-text" id="anniversaryText">La mulți ani pentru încă o lună împreună! 🥂</div>
+    </div>
+
+    <!-- Banner automat pentru Ora Oglindă (11:11, 15:06, 22:22) -->
+    <div class="special-banner magic-banner hidden" id="magicBanner" role="status">
+      <span class="banner-icon">✨</span>
+      <div class="banner-text" id="magicText">Ai prins ora noastră magică! Fă-ți o dorință acum ✨</div>
+      <a href="#wishSection" class="banner-action">Dorință</a>
+    </div>
+
+    <!-- Cronometru -->
     <section class="timer-section" aria-label="Timpul petrecut împreună">
       <div class="timer-label">Împreună din 15 iunie 2022</div>
       <div class="timer-grid">
@@ -108,18 +123,14 @@
               </linearGradient>
             </defs>
 
-            <!-- Dop de plută -->
             <g class="jar-cork">
               <path d="M56 12C56 9.79086 57.7909 8 60 8H100C102.209 8 104 9.79086 104 12L100 30H60L56 12Z" fill="url(#corkGrad)" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.2" />
             </g>
 
-            <!-- Gâtul borcanului -->
             <rect x="48" y="29" width="64" height="12" rx="6" fill="rgba(253, 164, 175, 0.2)" stroke="#fda4af" stroke-opacity="0.55" stroke-width="1.5" />
 
-            <!-- Corpul borcanului -->
             <path d="M48 41C32 47 24 62 24 82V166C24 180.359 35.6406 192 50 192H110C124.359 192 136 180.359 136 166V82C136 62 128 47 112 41H48Z" fill="url(#glassGrad)" stroke="#fda4af" stroke-opacity="0.5" stroke-width="2" />
 
-            <!-- Bilețele colorate în interior -->
             <g id="jarSlipsGroup">
               <rect class="jar-slip" x="40" y="148" width="34" height="20" rx="5" transform="rotate(-14 40 148)" fill="#fb7185" fill-opacity="0.85" />
               <rect class="jar-slip" x="82" y="152" width="36" height="20" rx="5" transform="rotate(12 82 152)" fill="#fbbf24" fill-opacity="0.82" />
@@ -132,21 +143,17 @@
               <text class="jar-slip" x="104" y="172" fill="#fde68a" font-size="12" opacity="0.8">✦</text>
             </g>
 
-            <!-- Reflexii sticlă -->
             <path d="M36 74V162" stroke="#ffffff" stroke-opacity="0.28" stroke-width="3.5" stroke-linecap="round" />
             <path d="M124 84V146" stroke="#fda4af" stroke-opacity="0.18" stroke-width="2" stroke-linecap="round" />
 
-            <!-- Panglică cu inimă la gât -->
             <path d="M46 37H114" stroke="#f43f5e" stroke-width="4" stroke-linecap="round" />
             <circle cx="80" cy="39" r="9" fill="#be123c" stroke="#fda4af" stroke-width="1.2" />
             <text x="80" y="43" text-anchor="middle" fill="#fff1f2" font-size="10">♥</text>
           </svg>
         </div>
 
-        <!-- Bilețelul care zboară afară -->
         <div class="flying-note" id="flyingNote" aria-hidden="true">♥</div>
 
-        <!-- Bilețelul desfășurat -->
         <div class="unfolded-note hidden" id="unfoldedNote">
           <span class="note-ribbon">💌 Bilețel din borcan</span>
           <p class="note-text" id="noteText"></p>
@@ -203,7 +210,7 @@
       <div class="album-grid" id="albumGrid"></div>
     </section>
 
-    <footer>Făcut special pentru Criss ♥</footer>
+    <footer id="secretFooter">Făcut special pentru Criss ♥</footer>
   </main>
 
   <!-- Modal Lightbox Poze -->
@@ -222,7 +229,7 @@
     </div>
   </div>
 
-  <!-- Modal Jurnal de Colecție -->
+  <!-- Modal Jurnal de Colecție + Secrete -->
   <div class="modal-overlay" id="journalModal" role="dialog" aria-modal="true">
     <div class="journal-box">
       <button type="button" class="modal-close" id="journalClose" aria-label="Închide">×</button>
@@ -238,7 +245,24 @@
     </div>
   </div>
 
-  <script src = "date.js"></script>
-  <script src = "app.js"></script>
+  <!-- Modal Pop-up pentru Easter Egg descoperit -->
+  <div class="modal-overlay" id="secretModal" role="dialog" aria-modal="true">
+    <div class="secret-popup">
+      <button type="button" class="modal-close" id="secretClose" aria-label="Închide">×</button>
+      <div class="secret-popup-badge" id="secretPopupBadge">🕵️‍♀️ Secret descoperit!</div>
+      <div class="secret-popup-icon" id="secretPopupIcon">💖</div>
+      <h3 class="secret-popup-title" id="secretPopupTitle">Ai găsit un secret!</h3>
+      <p class="secret-popup-msg" id="secretPopupMsg"></p>
+      <div class="secret-popup-actions">
+        <a class="btn-whatsapp hidden" id="secretWaBtn" href="#" target="_blank" rel="noopener noreferrer">
+          💬 Revendică pe WhatsApp
+        </a>
+        <button type="button" class="btn-journal" id="btnSecretOk">Super ♥</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="date.js?v=1"></script>
+  <script src="script.js?v=1"></script>
 </body>
 </html>
