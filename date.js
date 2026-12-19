@@ -164,17 +164,44 @@ const POZE = [
 // ============================================================
 const MOTIVE = [
   "Pentru felul în care îmi faci ziua mai bună doar printr-un simplu zâmbet.",
-  "Pentru că lângă tine mă simt mereu liniștit și acasă, oriunde am fi.",
-  "Pentru modul în care râzi și îmi dai o energie bună chiar și în cele mai grele zile."
+  "Pentru că lângă tine mă simt mereu liniștit și acasă.",
+  "Pentru modul în care râzi și îmi dai o energie bună chiar și în cele mai grele zile.",
+  "Pentru fiecare ras si gluma impartasita impreuna.",
+  "Pentru momentele in care mai mult eram certati decat impacati.",
+  "Pentru sufletul meu pereche",
+  "Pentru potirnichea mea.",
+  "Pentru ca tu esti tot ce am mai frumos pe lumea asta.",
+  "Pentru ca esti lumina ochilor mei.",
+  "Daca a picat acest cartonas inseamna ca te iubesc mult de tot."
 ];
-
+//Motive de iubire mai exact
 // ============================================================
 // 8. IDEILE TALE DE ACTIVITĂȚI / DATE NIGHT (poți adăuga oricâte dorești)
 // ============================================================
 const IDEI_DATE = [
   "Azi alegem un film fără să ne uităm înainte la trailer.",
   "Ieșim la o plimbare seară cu mașina și punem doar piesele noastre preferate.",
-  "Gătim împreună ceva ce nu am mai încercat până acum."
+  "Gătim împreună ceva ce nu am mai încercat până acum.",
+  "Mancam undeva cozy si elegant.",
+  "Facem picnic daca ne ajuta vremea.",
+  "Not Found One",
+  "Propune o idee creativa de date.",
+  "Ne schitam cate un portret in creion si culoare unul celuilalt.",
+  "Board games night.",
+  "Alegi un film de al tau nou/preferat la care ne uitam",
+  "Iesim la o cafenea frumoasa.",
+  "Shopping date.",
+  "Construim un puzzle impreuna.",
+  "Incercam sa ne distram intr-o locatie noua.",
+  "O iesire noaptea in club.",
+  "Plimbare cu barcuta pe apa.",
+  "Plimbare cu karturile.",
+  "Cursa cu karturi",
+  "Iesire romantica intr-un parc inafara orasului.",
+  "Tu spui o litera, eu ma descurc.",
+  "Tu alegi orasul, eu restaurantul.",
+  "Vin sa te iau de acasa seara random apoi ne descurcam.",
+  "Late Night McDrive."
 ];
 
 // ============================================================
@@ -184,7 +211,7 @@ const BILETE_BORCAN = [
   "Trimite-mi chiar acum un selfie cu fața pe care o faci când citești asta ♥",
   "Mini-provocare: Spune-mi primul lucru la care te-ai gândit azi dimineață când te-ai trezit.",
   "Orice s-ar întâmpla azi, vreau să știi că sunt extrem de mândru de tine!",
-  "Următoarea dată când ne vedem, îmi datorezi o îmbrățișare de minimum 20 de secunde.",
+  "Următoarea dată când ne vedem, îmi datorezi o îmbrățișare.",
   "Scrie-mi pe WhatsApp un singur cuvânt care descrie ce ai chef să facem diseară.",
   "Dacă ai avut o zi aglomerată, ia o pauză de 2 minute acum și respiră adânc. Sunt mereu lângă tine.",
   "Mini-provocare: Alege o melodie care îți aduce aminte de noi și trimite-mi-o acum.",
@@ -192,9 +219,19 @@ const BILETE_BORCAN = [
   "Când ne vedem azi, ai dreptul la un pupic pe frunte și unul pe nas.",
   "Spune-mi o poftă pe care o ai acum — poate se rezolvă mai repede decât crezi 😉",
   "Îți mulțumesc pentru toate momentele noastre, de la liceu și până azi ♥",
-  "Mini-provocare: Fă-mi un compliment neașteptat pe WhatsApp chiar acum!"
+  "Iubesc felul tau de a fi.",
+  "Iti iubesc sufletul in adevaratul sens al cuvantului.",
+  "Iubesc zambetul tau.",
+  "Iubesc fiecare compliment pe care il aud din partea ta",
+  "Iubesc fiecare clipa petrecuta cu tine",
+  "Daca citesti asta inseamna ca imi este dor de tine",
+  "Daca ai dubii in momentul asta daca te iubesc, mai trage un bilet din borcan.",
+  "Nu uita ca sunt mereu langa tine.",
+  "Tu esti totul pentru mine",
+  "Iubesc energia pe care mi-o transmiti in fiecare zi.",
+  "Te vreau langa mine tot restul vietii."
 ];
-
+//Ce iubesc concret
 // ============================================================
 // 10. CUPOANE VIP DE RĂSFĂȚ (poți adăuga oricâte dorești)
 // ============================================================
@@ -213,7 +250,7 @@ const CUPOANE = [
   },
   {
     titlu: "Masaj de 30 de minute",
-    descriere: "Un masaj relaxant complet, oricând simți că ai avut o zi obositoare."
+    descriere: "Un masaj relaxant complet, oricând."
   },
   {
     titlu: "Scapi de o treabă azi",
@@ -264,10 +301,6 @@ const CUPOANE = [
     descriere: "Îl poți folosi oricând într-o mică dezbatere, cu efect imediat."
   },
   {
-    titlu: "Picnic sau apus împreună",
-    descriere: "Mergem să vedem apusul într-un loc fain, cu gustări pregătite."
-  },
-  {
     titlu: "Somn de voie fără alarmă",
     descriere: "Dimineața asta nu te trezește nimeni și ai parte de liniște deplină."
   },
@@ -278,7 +311,32 @@ const CUPOANE = [
   {
     titlu: "O mică surpriză din suflet",
     descriere: "O mică atenție surpriză la următoarea noastră întâlnire."
+  },
+  {
+    titlu: "Card «Cere scuze dar nu ai gresit cu nimic»",
+    descriere: "In orice context daca consideri ca meriti sa imi cer scuze o sa o fac fara intrebari."
+  },
+  {
+    titlu: "Cina gatita de mine",
+    descriere: "Tu alegi ce vrei sa iti gatesc iar eu ma descurc cu restul."
+  },
+  {
+    titlu: "Card «Cere scuze dar nu ai gresit cu nimic»",
+    descriere: "In orice context daca consideri ca meriti sa imi cer scuze o sa o fac fara intrebari."
+  },
+  {
+    titlu: "Scapi de o treabă azi partea 2",
+    descriere: "Preiau eu o doua sarcini sau treburi pe care nu ai chef să le faci astăzi."
+  },
+  {
+    titlu: "Ce rimeaza cu POEZIE?",
+    descriere: "Iti compun o poezie de minim o strofa(4 versuri) destinata iubirii noastre."
+  },
+  {
+    titlu: "Cred ca e nevoie de o pauza dulce",
+    descriere: "Imi dai o categorie de snack-uri iar eu iti aduc ce iti place."
   }
+
 ];
 
 // ============================================================

@@ -78,7 +78,9 @@
 
   function updateTimer() {
     const now = new Date();
-    const diff = Math.max(0, now - startDate);
+        // Calcul pe ora locală (ignoră trecerea la ora de vară/iarnă), ca ziua să se schimbe exact la miezul nopții
+    const wall = (d) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours(), d.getMinutes(), d.getSeconds());
+    const diff = Math.max(0, wall(now) - wall(startDate));
     const totalSeconds = Math.floor(diff / 1000);
     const days = Math.floor(totalSeconds / 86400);
     const hours = Math.floor((totalSeconds % 86400) / 3600);
