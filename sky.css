@@ -1,0 +1,295 @@
+/* ============================================================
+   CERUL CU STEA CĂZĂTOARE - variantă nouă (se încarcă după styles.css)
+   ============================================================ */
+
+.wish-title {
+  text-shadow: 0 0 20px rgba(253, 230, 138, 0.35);
+}
+
+.night-sky {
+  position: relative;
+  width: 100%;
+  height: 195px;
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse 70% 55% at 80% 18%, rgba(253, 230, 138, 0.16) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 60% at 18% 82%, rgba(244, 63, 94, 0.22) 0%, transparent 62%),
+    radial-gradient(ellipse 55% 45% at 50% 45%, rgba(124, 58, 237, 0.16) 0%, transparent 70%),
+    linear-gradient(180deg, #05030c 0%, #0e0820 48%, #230d2e 100%);
+  border: 1px solid rgba(251, 191, 36, 0.26);
+  box-shadow:
+    inset 0 0 40px rgba(0, 0, 0, 0.55),
+    inset 0 -24px 50px rgba(244, 63, 94, 0.1);
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Banda Căii Lactee */
+.night-sky::before {
+  content: "";
+  position: absolute;
+  inset: -30% -20%;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    118deg,
+    transparent 32%,
+    rgba(253, 230, 138, 0.05) 42%,
+    rgba(251, 113, 133, 0.1) 50%,
+    rgba(196, 181, 253, 0.06) 58%,
+    transparent 68%
+  );
+  filter: blur(10px);
+  transform: rotate(-4deg);
+}
+
+/* Lumina de la orizont */
+.night-sky::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 42%;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(244, 63, 94, 0.2), rgba(251, 191, 36, 0.05) 55%, transparent);
+}
+
+.night-sky:hover {
+  border-color: rgba(251, 191, 36, 0.55);
+  box-shadow:
+    inset 0 0 40px rgba(0, 0, 0, 0.55),
+    inset 0 -24px 50px rgba(244, 63, 94, 0.14),
+    0 0 26px rgba(251, 191, 36, 0.16);
+}
+
+/* Cât timp stea ajunge și "explodează" dorința */
+.night-sky.is-wishing {
+  border-color: rgba(253, 230, 138, 0.8);
+  box-shadow:
+    inset 0 0 40px rgba(0, 0, 0, 0.5),
+    inset 0 0 60px rgba(253, 230, 138, 0.16),
+    0 0 34px rgba(253, 230, 138, 0.3);
+}
+
+.sky-moon {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  z-index: 2;
+  font-size: 1.5rem;
+  pointer-events: none;
+  filter: drop-shadow(0 0 10px rgba(253, 230, 138, 0.55));
+}
+
+.sky-moon::after {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(253, 230, 138, 0.26), transparent 65%);
+}
+
+.sky-prompt {
+  position: relative;
+  z-index: 3;
+  font-size: 0.85rem;
+  color: #fde68a;
+  background: rgba(12, 8, 22, 0.6);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  padding: 8px 16px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  pointer-events: none;
+  animation: skyPromptGlow 3.2s ease-in-out infinite;
+}
+
+@keyframes skyPromptGlow {
+  0%, 100% { box-shadow: 0 0 0 rgba(253, 230, 138, 0); }
+  50%      { box-shadow: 0 0 18px rgba(253, 230, 138, 0.22); }
+}
+
+/* ---------- Stelele (create de sky.js) ---------- */
+.sky-stars {
+  position: absolute;
+  inset: -14px; /* puțin în afară, ca să nu se vadă marginea când se mișcă */
+  z-index: 1;
+  pointer-events: none;
+  animation: skyDrift 70s ease-in-out infinite alternate;
+}
+
+@keyframes skyDrift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-12px); }
+}
+
+.sk {
+  position: absolute;
+  display: block;
+  line-height: 1;
+  animation: skTwinkle var(--d, 3s) ease-in-out infinite;
+  animation-delay: var(--dl, 0s);
+}
+
+.sk-far,
+.sk-mid,
+.sk-near {
+  border-radius: 50%;
+}
+
+@keyframes skTwinkle {
+  0%, 100% { opacity: var(--lo, 0.25); transform: scale(0.8); }
+  50%      { opacity: var(--hi, 1); transform: scale(1.3); }
+}
+
+.sk-spark {
+  text-shadow: 0 0 8px currentColor;
+}
+
+.sk-heart {
+  color: #fb7185;
+  text-shadow: 0 0 8px rgba(251, 113, 133, 0.8);
+}
+
+/* ---------- Steaua căzătoare a dorinței ---------- */
+.sky-comet {
+  position: absolute;
+  width: 0;
+  height: 0;
+  z-index: 4;
+  pointer-events: none;
+  animation: cometFly 1.5s cubic-bezier(0.25, 0.65, 0.3, 1) forwards;
+}
+
+@keyframes cometFly {
+  0%   { transform: translate(210px, -112px); opacity: 0; }
+  10%  { opacity: 1; }
+  86%  { opacity: 1; }
+  100% { transform: translate(0, 0); opacity: 0; }
+}
+
+.comet-rot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: rotate(-28deg);
+  transform-origin: 0 0;
+}
+
+.comet-tail,
+.comet-aura {
+  position: absolute;
+  left: 0;
+  transform-origin: left center;
+  animation: cometShrink 1.5s ease-in forwards;
+}
+
+.comet-tail {
+  top: -2px;
+  width: 200px;
+  height: 4px;
+  background: linear-gradient(90deg, #ffffff 0%, #fde68a 14%, rgba(251, 113, 133, 0.65) 55%, rgba(251, 113, 133, 0) 100%);
+  clip-path: polygon(0 0, 100% 42%, 100% 58%, 0 100%);
+}
+
+.comet-aura {
+  top: -6px;
+  width: 190px;
+  height: 12px;
+  background: linear-gradient(90deg, rgba(253, 230, 138, 0.55), rgba(251, 113, 133, 0.25) 50%, rgba(251, 113, 133, 0) 100%);
+  filter: blur(5px);
+}
+
+@keyframes cometShrink {
+  0%   { transform: scaleX(1); }
+  100% { transform: scaleX(0.35); }
+}
+
+.comet-head {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    0 0 10px 3px #fde68a,
+    0 0 24px 8px rgba(251, 113, 133, 0.55);
+}
+
+/* ---------- Explozia de scântei + inimioare la sfârșit ---------- */
+.sky-burst {
+  position: absolute;
+  width: 0;
+  height: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.sky-ring {
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(253, 230, 138, 0.9);
+  box-shadow: 0 0 14px rgba(253, 230, 138, 0.6);
+  animation: skyRing 1s ease-out forwards;
+}
+
+@keyframes skyRing {
+  0%   { transform: scale(0.4); opacity: 1; }
+  100% { transform: scale(8); opacity: 0; }
+}
+
+.sky-spark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  line-height: 1;
+  text-shadow: 0 0 8px currentColor;
+  animation: skySpark 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes skySpark {
+  0%   { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) rotate(var(--rot)) scale(1); opacity: 0; }
+}
+
+/* ---------- Meteor discret, doar pentru atmosferă ---------- */
+.sky-meteor {
+  position: absolute;
+  width: 90px;
+  height: 2px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0));
+  border-radius: 999px;
+  opacity: 0;
+  animation: skyMeteor 1.1s linear forwards;
+}
+
+@keyframes skyMeteor {
+  0%   { opacity: 0; transform: translate(0, 0) rotate(-28deg); }
+  15%  { opacity: 0.75; }
+  100% { opacity: 0; transform: translate(-170px, 90px) rotate(-28deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-stars, .sk, .sky-prompt { animation: none; }
+  .sk { opacity: 0.7; }
+  .sky-meteor { display: none; }
+}
