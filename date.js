@@ -166,13 +166,13 @@ const MOTIVE = [
   "Pentru felul în care îmi faci ziua mai bună doar printr-un simplu zâmbet.",
   "Pentru că lângă tine mă simt mereu liniștit și acasă.",
   "Pentru modul în care râzi și îmi dai o energie bună chiar și în cele mai grele zile.",
-  "Pentru fiecare ras si gluma impartasita impreuna.",
-  "Pentru momentele in care mai mult eram certati decat impacati.",
+  "Pentru fiecare râs și glumă împărtășită împreună.",
+  "Pentru momentele în care mai mult eram certați decât împăcați.",
   "Pentru sufletul meu pereche",
-  "Pentru potirnichea mea.",
-  "Pentru ca tu esti tot ce am mai frumos pe lumea asta.",
-  "Pentru ca esti lumina ochilor mei.",
-  "Daca a picat acest cartonas inseamna ca te iubesc mult de tot."
+  "Pentru potârnichea mea.",
+  "Pentru că tu ești tot ce am mai frumos pe lumea asta.",
+  "Pentru că ești lumina ochilor mei.",
+  "Dacă a picat acest cartonaș, înseamnă că te iubesc mult de tot."
 ];
 //Motive de iubire mai exact
 // ============================================================
@@ -182,25 +182,25 @@ const IDEI_DATE = [
   "Azi alegem un film fără să ne uităm înainte la trailer.",
   "Ieșim la o plimbare seară cu mașina și punem doar piesele noastre preferate.",
   "Gătim împreună ceva ce nu am mai încercat până acum.",
-  "Mancam undeva cozy si elegant.",
-  "Facem picnic daca ne ajuta vremea.",
+  "Mâncăm undeva cozy și elegant.",
+  "Facem picnic dacă ne ajută vremea.",
   "Not Found One",
-  "Propune o idee creativa de date.",
-  "Ne schitam cate un portret in creion si culoare unul celuilalt.",
+  "Propune o idee creativă de date.",
+  "Ne schițăm câte un portret în creion și culoare unul celuilalt.",
   "Board games night.",
-  "Alegi un film de al tau nou/preferat la care ne uitam",
-  "Iesim la o cafenea frumoasa.",
+  "Alegi un film de al tău nou/preferat la care ne uităm",
+  "Ieșim la o cafenea frumoasă.",
   "Shopping date.",
-  "Construim un puzzle impreuna.",
-  "Incercam sa ne distram intr-o locatie noua.",
-  "O iesire noaptea in club.",
-  "Plimbare cu barcuta pe apa.",
+  "Construim un puzzle împreună.",
+  "Încercăm să ne distrăm într-o locație nouă.",
+  "O ieșire noaptea în club.",
+  "Plimbare cu bărcuța pe apă.",
   "Plimbare cu karturile.",
-  "Cursa cu karturi",
-  "Iesire romantica intr-un parc inafara orasului.",
-  "Tu spui o litera, eu ma descurc.",
-  "Tu alegi orasul, eu restaurantul.",
-  "Vin sa te iau de acasa seara random apoi ne descurcam.",
+  "Cursă cu karturi",
+  "Ieșire romantică într-un parc în afara orașului.",
+  "Tu spui o literă, eu mă descurc.",
+  "Tu alegi orașul, eu restaurantul.",
+  "Vin să te iau de acasă seara random, apoi ne descurcăm.",
   "Late Night McDrive."
 ];
 
@@ -219,17 +219,17 @@ const BILETE_BORCAN = [
   "Când ne vedem azi, ai dreptul la un pupic pe frunte și unul pe nas.",
   "Spune-mi o poftă pe care o ai acum — poate se rezolvă mai repede decât crezi 😉",
   "Îți mulțumesc pentru toate momentele noastre, de la liceu și până azi ♥",
-  "Iubesc felul tau de a fi.",
-  "Iti iubesc sufletul in adevaratul sens al cuvantului.",
-  "Iubesc zambetul tau.",
-  "Iubesc fiecare compliment pe care il aud din partea ta",
-  "Iubesc fiecare clipa petrecuta cu tine",
-  "Daca citesti asta inseamna ca imi este dor de tine",
-  "Daca ai dubii in momentul asta daca te iubesc, mai trage un bilet din borcan.",
-  "Nu uita ca sunt mereu langa tine.",
-  "Tu esti totul pentru mine",
-  "Iubesc energia pe care mi-o transmiti in fiecare zi.",
-  "Te vreau langa mine tot restul vietii."
+  "Iubesc felul tău de a fi.",
+  "Îți iubesc sufletul în adevăratul sens al cuvântului.",
+  "Iubesc zâmbetul tău.",
+  "Iubesc fiecare compliment pe care îl aud din partea ta",
+  "Iubesc fiecare clipă petrecută cu tine",
+  "Dacă citești asta, înseamnă că îmi este dor de tine",
+  "Dacă ai dubii în momentul ăsta dacă te iubesc, mai trage un bilet din borcan.",
+  "Nu uita că sunt mereu lângă tine.",
+  "Tu ești totul pentru mine",
+  "Iubesc energia pe care mi-o transmiți în fiecare zi.",
+  "Te vreau lângă mine tot restul vieții."
 ];
 //Ce iubesc concret
 // ============================================================
@@ -313,28 +313,44 @@ const CUPOANE = [
     descriere: "O mică atenție surpriză la următoarea noastră întâlnire."
   },
   {
-    titlu: "Card «Cere scuze dar nu ai gresit cu nimic»",
-    descriere: "In orice context daca consideri ca meriti sa imi cer scuze o sa o fac fara intrebari."
+    titlu: "Card «Cere scuze, dar nu ai greșit cu nimic»",
+    descriere: "În orice context, dacă consideri că meriți să îmi cer scuze, o să o fac fără întrebări."
   },
   {
-    titlu: "Cina gatita de mine",
-    descriere: "Tu alegi ce vrei sa iti gatesc iar eu ma descurc cu restul."
+    titlu: "Cina gătită de mine",
+    descriere: "Tu alegi ce vrei să îți gătesc, iar eu mă descurc cu restul."
   },
   {
-    titlu: "Card «Cere scuze dar nu ai gresit cu nimic»",
-    descriere: "In orice context daca consideri ca meriti sa imi cer scuze o sa o fac fara intrebari."
+    titlu: "Card «Cere scuze, dar nu ai greșit cu nimic»",
+    descriere: "În orice context, dacă consideri că meriți să îmi cer scuze, o să o fac fără întrebări."
   },
   {
-    titlu: "Scapi de o treabă azi partea 2",
+    titlu: "Scapi de o treabă azi, partea 2",
     descriere: "Preiau eu o doua sarcini sau treburi pe care nu ai chef să le faci astăzi."
   },
   {
-    titlu: "Ce rimeaza cu POEZIE?",
-    descriere: "Iti compun o poezie de minim o strofa(4 versuri) destinata iubirii noastre."
+    titlu: "Ce rimează cu POEZIE?",
+    descriere: "Îți compun o poezie de minim o strofă (4 versuri) destinată iubirii noastre."
   },
   {
-    titlu: "Cred ca e nevoie de o pauza dulce",
-    descriere: "Imi dai o categorie de snack-uri iar eu iti aduc ce iti place."
+    titlu: "Cred că e nevoie de o pauză dulce",
+    descriere: "Îmi dai o categorie de snack-uri, iar eu îți aduc ce îți place."
+  },
+  {
+    titlu: "Truc 1",
+    descriere: "Ambitious Card Routine."
+  },
+  {
+    titlu: "Truc 2",
+    descriere: "Truc de magie cu 4 AȘI."
+  },
+  {
+    titlu: "Truc 3",
+    descriere: "Alegi o carte și eu o fac să apară spectaculos."
+  },
+  {
+    titlu: "Truc 4",
+    descriere: "Apă și ulei truc."
   }
 
 ];
