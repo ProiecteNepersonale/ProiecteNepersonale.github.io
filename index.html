@@ -8,8 +8,34 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="intro.css?v=2" />
+  <script>
+    (function () {
+      var d = document.documentElement;
+      try {
+        var forced = /[?&](sezon|intro)=/.test(location.search);
+        if (!forced && sessionStorage.getItem("criss_intro_seen") === "1") d.classList.add("intro-skip");
+        else d.classList.add("intro-active");
+      } catch (e) { d.classList.add("intro-active"); }
+      window.addEventListener("load", function () {
+        if (!window.__introReady) d.classList.remove("intro-active");
+      });
+    })();
+  </script>
 </head>
 <body>
+  <div class="intro-curtain" id="introCurtain" role="dialog" aria-label="Bine ai venit">
+    <div class="intro-particles" id="introParticles" aria-hidden="true"></div>
+    <div class="intro-content">
+      <span class="intro-season-pill" id="introPill"></span>
+      <div class="intro-title">Bine ai venit,<span class="intro-name">Criss ♥</span></div>
+      <p class="intro-message" id="introMessage"></p>
+    </div>
+    <div class="intro-hint">
+      <span class="intro-chevrons" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="intro-hint-text" id="introHintText">Trage în sus ♥</span>
+    </div>
+  </div>
   <div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
   <div class="heart-rain-layer" id="heartRainLayer" aria-hidden="true"></div>
 
@@ -262,7 +288,8 @@
     </div>
   </div>
 
-<script src="date.js?v=2"></script>
+<script src="date.js?v=3"></script>
+  <script src="intro.js?v=2"></script>
   <script src="app.js?v=2"></script>
 </body>
 </html>

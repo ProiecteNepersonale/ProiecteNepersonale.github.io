@@ -290,3 +290,76 @@ const SUGESTII_DORINTE = [
   "O îmbrățișare lungă când ne vedem ♥",
   "Să ne uităm la un film împreună 🎬"
 ];
+
+// ============================================================
+// 12. INTRO - PERDEAUA DE BUN VENIT (anotimpuri + sărbători)
+// ============================================================
+
+// true = apare intro-ul (o dată pe sesiune) | false = îl oprești complet
+const INTRO_ACTIV = true;
+
+// Când începe fiecare anotimp: [luna, ziua]. Iarna ține până la începutul primăverii.
+const INTRO_ANOTIMPURI = {
+  primavara: [3, 20],
+  vara: [6, 21],
+  toamna: [9, 23],
+  iarna: [12, 21]
+};
+
+// Sărbători cu dată fixă. Au prioritate față de anotimp.
+// de / pana = [luna, ziua], ambele incluse. Poți schimba zilele sau șterge o sărbătoare.
+const INTRO_SARBATORI = [
+  { id: "craciun",   de: [12, 24], pana: [12, 26] },
+  { id: "revelion",  de: [12, 30], pana: [12, 31] },
+  { id: "anulnou",   de: [1, 1],   pana: [1, 2] },
+  { id: "valentine", de: [2, 13],  pana: [2, 14] },
+  { id: "dragobete", de: [2, 24],  pana: [2, 24] },
+  { id: "martisor",  de: [3, 1],   pana: [3, 8] }
+];
+
+// Paștele ortodox se calculează automat în fiecare an.
+// Intro-ul de Paște apare cu atâtea zile înainte (2 = de vineri) și după (1 = până luni).
+const PASTE_ZILE_INAINTE = 2;
+const PASTE_ZILE_DUPA = 1;
+// Ziua noastră (aniversarea) se ia automat din DATA_INCEPUT: 15 iunie, în fiecare an.
+
+// Mesajele de pe intro: se alege UNUL la întâmplare din lista temei curente.
+// Adaugă oricâte vrei în fiecare listă. Cele de mai jos sunt doar exemple: înlocuiește-le cu ale tale.
+const MESAJE_INTRO = {
+  primavara: [
+    "Primăvara e frumoasă, dar tu o faci și mai frumoasă ♥"          // ← ÎNLOCUIEȘTE / ADAUGĂ
+  ],
+  vara: [
+    "Orice vară e mai caldă cu tine lângă mine ☀️"                  // ← ÎNLOCUIEȘTE / ADAUGĂ
+  ],
+  toamna: [
+    "Toamna are frunze aurii, iar eu am o poveste cu tine ♥"        // ← ÎNLOCUIEȘTE / ADAUGĂ
+  ],
+  iarna: [
+    "Afară e frig, dar lângă tine îmi e mereu cald ♥"               // ← ÎNLOCUIEȘTE / ADAUGĂ
+  ],
+  craciun: [
+    "Crăciun fericit! Cel mai frumos cadou ești tu ♥"               // ← ÎNLOCUIEȘTE / ADAUGĂ
+  ],
+  revelion: [
+    "Să încheiem anul împreună, așa cum se cuvine ♥"                // ← ÎNLOCUIEȘTE / ADAUGĂ
+  ],
+  anulnou: [
+    "La mulți ani, Criss! Să avem un an plin de noi ♥"              // ← ÎNLOCUIEȘTE / ADAUGĂ
+  ],
+  paste: [
+    "Paște fericit! Hristos a înviat, iubirea mea ♥"                // ← ÎNLOCUIEȘTE / ADAUGĂ
+  ],
+  valentine: [
+    "Azi e Valentine’s Day, dar pentru mine tu ești sărbătoarea în fiecare zi ♥"  // ← ÎNLOCUIEȘTE / ADAUGĂ
+  ],
+  dragobete: [
+    "Dragobete sărută fetele… și eu te sărut pe tine ♥"             // ← ÎNLOCUIEȘTE / ADAUGĂ
+  ],
+  martisor: [
+    "Un mărțișor mic pentru o iubire mare ♥"                        // ← ÎNLOCUIEȘTE / ADAUGĂ
+  ],
+  aniversare: [
+    "Ziua noastră! Încă un an în care te aleg pe tine ♥"            // ← ÎNLOCUIEȘTE / ADAUGĂ
+  ]
+};

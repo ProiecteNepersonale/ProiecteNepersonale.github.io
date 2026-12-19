@@ -1350,7 +1350,7 @@
   const anniversaryTextEl = document.getElementById("anniversaryText");
   const magicBannerEl = document.getElementById("magicBanner");
   const magicTextEl = document.getElementById("magicText");
-  const magicHoursList = Array.isArray(ORE_MAGICE) ? ORE_MAGICE : ["11:11", "15:06", "22:22"];
+  const magicHoursList = Array.isArray(ORE_MAGICE) ? ORE_MAGICE : ["21:11", "15:06", "00:00"];
   let lastShownMagicMinute = "";
 
   function checkTimeAndDateSecrets() {
